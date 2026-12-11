@@ -162,3 +162,23 @@ test('cross-site writes are refused', async () => {
   const r = await wm.call('PUT', '/api/desks/land', { status: 'Invitation prepared', version: 0 }, { headers: { origin: 'https://evil.example' } });
   assert.equal(r.status, 403);
 });
+
+test('first-use setup link goes only to the owner and works once', async () => {
+  const { env } = makeEnv();
+  const sent = [];
+  Object.assign(env, { BOOTSTRAP_KEY: undefined, MAIL_FROM: 'alerts@example.org', OWNER_ADDRESS: 'owner@example.org', OWNER_EMAIL: { send: async m => sent.push(m) } });
+  const c = client(env);
+  const s = await c.call('GET', '/api/session');
+  assert.equal(s.body.setupByEmail, true); assert.equal(s.body.setupByKey, false);
+  assert.equal((await c.call('POST', '/api/auth/setup-link', {})).status, 200);
+  assert.equal(sent.length, 1); assert.equal(sent[0].to, 'owner@example.org');
+  assert.equal((await c.call('POST', '/api/auth/setup-link', {})).status, 429);
+  const token = sent[0].raw.match(/#setup=([a-f0-9]{64})/)[1];
+  assert.equal((await c.call('POST', '/api/auth/bootstrap', { username: 'webmaster', password: 'correct horse', setupToken: 'a'.repeat(64) })).status, 403);
+  assert.equal((await c.call('POST', '/api/auth/bootstrap', { username: 'webmaster', password: 'correct horse', setupToken: token })).status, 201);
+  assert.equal((await c.call('POST', '/api/auth/bootstrap', { username: 'other', password: 'correct horse', setupToken: token })).status, 403);
+  assert.equal((await c.call('POST', '/api/auth/setup-link', {})).status, 409);
+  assert.equal((await c.login('webmaster', 'correct horse')).status, 200);
+  const ex = await c.call('GET', '/api/export');
+  assert.ok(!JSON.stringify(ex.body).includes(token) && !ex.body.settings.some(s => s.key === 'setup_link'));
+});

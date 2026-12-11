@@ -43,12 +43,26 @@ async function boot() {
   $('#wb-signin').hidden = false; $('#wb-user').textContent = 'Not signed in';
   if (!s.authReady) return say('Sign-in is not set up yet. The Webmaster needs to add the Cloudflare secrets.', true);
   if (invite) { $('#form-activate').hidden = false; say('Welcome. Set your password to finish joining.'); }
-  else if (s.needsSetup) { $('#form-setup').hidden = false; say('First use: create the Webmaster account.'); }
+  else if (s.needsSetup) {
+    const setupToken = (location.hash.match(/^#setup=([a-f0-9]{64})$/) || [])[1];
+    $('#form-setup').hidden = false;
+    if (setupToken) { $('#setup-fields').hidden = false; $('#form-setup').dataset.token = setupToken; say('Choose the Webmaster username and password.'); }
+    else {
+      $('#setup-email').hidden = !s.setupByEmail; $('#use-key').hidden = !s.setupByKey;
+      say(s.setupByEmail ? 'First use: email yourself a setup link.' : 'First use: create the Webmaster with the setup key.');
+      if (!s.setupByEmail && s.setupByKey) { $('#setup-fields').hidden = false; $('#key-label').hidden = false; }
+    }
+    $('#send-setup').onclick = async () => {
+      try { await api('/api/auth/setup-link', 'POST', {}); say('Sent. Open the link in the email on this device. Check spam if it is not there in a minute.'); $('#send-setup').disabled = true; }
+      catch (e) { say(e.message, true); } };
+    $('#use-key-link').onclick = ev => { ev.preventDefault(); $('#setup-fields').hidden = false; $('#key-label').hidden = false; $('#setup-email').hidden = true; };
+  }
   else { $('#form-login').hidden = false; say('Sign in to the workbench.'); }
   $('#form-login').onsubmit = async ev => { ev.preventDefault(); const f = new FormData(ev.target);
     try { await api('/api/auth/login', 'POST', Object.fromEntries(f)); location.reload(); } catch (e) { say(e.message, true); } };
   $('#form-setup').onsubmit = async ev => { ev.preventDefault();
-    try { const r = await api('/api/auth/bootstrap', 'POST', Object.fromEntries(new FormData(ev.target))); say(r.notice); ev.target.hidden = true; $('#form-login').hidden = false; } catch (e) { say(e.message, true); } };
+    const body = Object.fromEntries(new FormData(ev.target)); if (ev.target.dataset.token) body.setupToken = ev.target.dataset.token;
+    try { const r = await api('/api/auth/bootstrap', 'POST', body); history.replaceState(null, '', location.pathname); say(r.notice); ev.target.hidden = true; $('#form-login').hidden = false; } catch (e) { say(e.message, true); } };
   $('#form-activate').onsubmit = async ev => { ev.preventDefault();
     try { await api('/api/auth/activate', 'POST', { token: invite, password: new FormData(ev.target).get('password') });
       history.replaceState(null, '', location.pathname); ev.target.hidden = true; $('#form-login').hidden = false; say('Password set. Sign in with the username the Webmaster gave you.'); }

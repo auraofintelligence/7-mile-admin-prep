@@ -10,7 +10,7 @@ D08,Commercial company constitution,Entities,Draft the commercial constitution a
 D09,Shareholders agreement and control schedule,Entities,Record commercial rights and preserve the intended majority through change.,Founding group,To prepare,D08
 D10,ASIC registration and share register pack,Entities,Prepare registration inputs and post-registration records.,Founding group,To prepare,D06; D08; D09
 D11,"Charity, tax and registration decision memo",Entities,Assess ACNC and tax registrations without assuming eligibility.,Founding group,To prepare,D04; D01
-D12,Inter-entity cooperation and community benefit agreement,Relationships,Set the terms between the 7-Mile community and commercial entities.,Founding group,To prepare,D04; D08; D09
+D12,Inter-entity cooperation and community benefit agreement,Relationships,Set the terms between the 7 Mile community and commercial entities.,Founding group,To prepare,D04; D08; D09
 D13,Ready S.E.T. Co-op service agreement,Relationships,"Define the proposed external administration, employment and training service.",Founding group,To prepare,D12
 D14,Reviewer brief and document review register,Relationships,"Prepare an organised review pack, including QYAC-assisted review if agreed.",Founding group,To prepare,D01
 D15,"Conflict, delegations and related-party policy",Governance,Create clear approval and recusal rules across the two entities.,Founding group,To prepare,D12
@@ -29,7 +29,7 @@ D27,Agency engagement and written-answer register,Relationships,Organise useful 
 D28,"Funding, procurement and asset register",Governance,"Record actual funding opportunities, purchasing and assets without reliance on grants.",Founding group,To prepare,D22; D15
 D29,Pilot readiness and opening decision pack,Business & operations,Bring evidence together for a bounded first activity or stay stage.,Founding group,To prepare,D18; D23; D24; D25; D26
 D30,"Decision, version and public progress register",Foundations,Keep a reliable administration trail without exposing private records.,Founding group,To prepare,D01
-D31,7-Mile site master brief and concept register,Land & approvals,Turn the original Noonuccal-led living-community concept into a staged site brief with a traceable area and use register.,Founding group,To prepare,D01; D02; D03
+D31,7 Mile site master brief and concept register,Land & approvals,Turn the original Noonuccal-led living-community concept into a staged site brief with a traceable area and use register.,Founding group,To prepare,D01; D02; D03
 D32,Permanent community living and residency framework,Business & operations,"Plan permanent residents, medium-term residencies and short stays as three distinct parts of community life.",Founding group,To prepare,D02; D03; D12; D31
 D33,Site clean-up and material sorting plan,Land & approvals,"Organise the clean-up, sorting and on-ground recording already identified in the original concept.",Founding group,To prepare,D02; D03; D31
 D34,Existing dwelling and replacement-home transition brief,Land & approvals,Evaluate repurposing the handmade dwelling after an expandable replacement home is established.,Founding group,To prepare,D03; D31; D35
@@ -38,7 +38,7 @@ D36,Flexible visitor places and vehicle movement plan,Land & approvals,"Develop 
 D37,Shared kitchen cold storage and amenities operating brief,Business & operations,"Plan the shared kitchen, cold storage and three amenity blocks as serviced community facilities.",Founding group,To prepare,D18; D31; D32; D42
 D38,Food forest gardens and Tower Farm plan,Business & operations,"Bring the food forest, bush orchard, gardens, bush tucker nursery, Tower Farm and Seedling Hub into a practical growing programme.",Founding group,To prepare,D02; D31; D42
 D39,Ceremony cultural grounds and gathering brief,Business & operations,"Plan ceremony grounds, yarning, teaching and gathering under the relevant Noonuccal cultural direction.",Founding group,To prepare,D02; D20; D26; D31
-D40,7-Mile making repair and tool-sharing brief,Business & operations,Define a suitable making and learning space at 7-Mile with practical links to the separate Maker-Space and Tip Loop proposals.,Founding group,To prepare,D25; D31; D33
+D40,7 Mile making repair and tool-sharing brief,Business & operations,Define a suitable making and learning space at 7 Mile with practical links to the separate Maker-Space and Tip Loop proposals.,Founding group,To prepare,D25; D31; D33
 D41,Connected labs and service interface register,Relationships,"Record useful relationships with Maker-Space, Tip Loop and Capsule Surge without assuming shared sites, ownership or agreements.",Founding group,To prepare,D12; D13; D31; D40
 D42,Commons water harvesting and site services plan,Land & approvals,"Coordinate commons, water harvesting and the service loads behind homes, gardens, kitchens and visitor places.",Founding group,To prepare,D03; D18; D31
 D43,Shared community life and stewardship handbook,Business & operations,"Make everyday life, welcoming, learning and stewardship work across residents, guests and cultural hosts.",Founding group,To prepare,D12; D25; D26; D32; D37; D39

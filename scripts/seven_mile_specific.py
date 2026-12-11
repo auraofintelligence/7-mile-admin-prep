@@ -5,13 +5,13 @@ ORIGINAL = 'https://auraofintelligence.github.io/multi-site-Minjerribah-network/
 
 def customise(doc, task, ref, docs, tasks, checklists, base, refs):
     extra_refs = [
-        ('maker', 'Straddie Maker-Space Lab', 'https://auraofintelligence.github.io/straddie-makerspace-lab/', 'Repair, tool sharing, learning and material experiments. Its Dunwich / Goompi proposal is a separate location discussion, not an established 7-Mile facility.'),
-        ('maker-proposal', 'Maker-Space: room and location proposal', 'https://auraofintelligence.github.io/straddie-makerspace-lab/proposal.html', 'Clean and dirty work zones, storage, access, neighbours and staged room options inform a smaller 7-Mile making brief.'),
+        ('maker', 'Straddie Maker-Space Lab', 'https://auraofintelligence.github.io/straddie-makerspace-lab/', 'Repair, tool sharing, learning and material experiments. Its Dunwich / Goompi proposal is a separate location discussion, not an established 7 Mile facility.'),
+        ('maker-proposal', 'Maker-Space: room and location proposal', 'https://auraofintelligence.github.io/straddie-makerspace-lab/proposal.html', 'Clean and dirty work zones, storage, access, neighbours and staged room options inform a smaller 7 Mile making brief.'),
         ('maker-tools', 'Maker-Space: compact tools and stewardship', 'https://auraofintelligence.github.io/straddie-makerspace-lab/tools.html', 'Tool walls, repair benches, parts libraries, shared ownership, induction and maintenance are adaptable practices.'),
         ('tip-loop', 'Straddie Tip Loop Lab', 'https://auraofintelligence.github.io/straddie-tip-loop-lab/', 'Offer, read, choose, teach and prove provides a model for consentful material recovery and outcome records.'),
         ('tip-loop-design', 'Tip Loop: lawful handover and recovery', 'https://auraofintelligence.github.io/straddie-tip-loop-lab/loop.html', 'Use permission, triage, secure storage and repair/reuse/parts/recycling pathways. No waste-centre access or operating partnership is inferred.'),
         ('tip-governance', 'Tip Loop: pilot governance', 'https://auraofintelligence.github.io/straddie-tip-loop-lab/governance.html', 'Repair and learning evidence is relevant. Older issuance, redemption and regenerative-asset financial language is superseded by the current instruction that C-Hours have no financial aspect.'),
-        ('capsule', 'Straddie Capsule Surge Lab', 'https://auraofintelligence.github.io/straddie-capsule-surge-lab/', 'A separate site-neutral concept for visiting workers, shared facilities, local compute and civic rehearsal. Explore compatibility rather than assume relocation to 7-Mile.'),
+        ('capsule', 'Straddie Capsule Surge Lab', 'https://auraofintelligence.github.io/straddie-capsule-surge-lab/', 'A separate site-neutral concept for visiting workers, shared facilities, local compute and civic rehearsal. Explore compatibility rather than assume relocation to 7 Mile.'),
         ('capsule-boundaries', 'Capsule Surge: location and operating boundaries', 'https://auraofintelligence.github.io/straddie-capsule-surge-lab/boundaries.html', 'The lab has no chosen site. Compute and health-support ideas need separate scope, service capacity and consent decisions.'),
     ]
     for rid, title, url, note in extra_refs:
@@ -21,7 +21,7 @@ def customise(doc, task, ref, docs, tasks, checklists, base, refs):
     ref('food-business', 'Redland: starting a new food business', 'https://www.redland.qld.gov.au/Community-safety-and-health/Food-health-and-safety/Starting-a-new-food-business', 'Planning', 'Ask Council about design, fit-out and licensing for the proposed shared kitchen and actual food service model.')
 
     specs = [
-        ('D31', '7-Mile site master brief and concept register', 'Land & approvals',
+        ('D31', '7 Mile site master brief and concept register', 'Land & approvals',
          'Turn the original Noonuccal-led living-community concept into a staged site brief with a traceable area and use register.',
          'Original page and working map; native title claim records; cultural direction; on-ground observations; proposed household and visitor uses',
          '15-acre site description versus 13.4-acre firebreak trace; 1.02 km measured path; site-use schedule; concept quantities and arithmetic; retained scrub and cultural exclusions; quiet living and vehicle separation; small-cluster layout options; stage and evidence register',
@@ -75,17 +75,17 @@ def customise(doc, task, ref, docs, tasks, checklists, base, refs):
          'Ceremony and cultural grounds concept around 8000 m2; yarning and teaching spaces; restricted and public boundaries; quiet hours and event scheduling; shade and accessible paths; host and cultural remuneration; recording permissions; visitor conduct; restoration after gatherings',
          'Do not invent ceremonies motifs names or authority; a mapped allowance is not an event attendance limit; cultural use is not automatically a saleable tourism product',
          'seven-mile, heritage, heritage-search', 'D02, D20, D26, D31'),
-        ('D40', '7-Mile making repair and tool-sharing brief', 'Business & operations',
-         'Define a suitable making and learning space at 7-Mile with practical links to the separate Maker-Space and Tip Loop proposals.',
+        ('D40', '7 Mile making repair and tool-sharing brief', 'Business & operations',
+         'Define a suitable making and learning space at 7 Mile with practical links to the separate Maker-Space and Tip Loop proposals.',
          'Local making needs; repair skills; cultural direction; available tools; noise and dust separation; storage; maintenance stewards',
          'Small first workshop scope; clean learning and dirty work zones; repair intake and consent; tool ownership borrowing and induction; parts library and material rack; supervised learning rotations; dust power noise and fire review; consumables and maintenance; public outcome records',
-         'The Dunwich Maker-Space is a separate proposal; avoid copying its full industrial equipment wish list into 7-Mile procurement; no waste-centre collection or free access to partner tools is assumed',
+         'The Dunwich Maker-Space is a separate proposal; avoid copying its full industrial equipment wish list into 7 Mile procurement; no waste-centre collection or free access to partner tools is assumed',
          'seven-mile, maker, maker-proposal, maker-tools, tip-loop-design', 'D25, D31, D33'),
         ('D41', 'Connected labs and service interface register', 'Relationships',
          'Record useful relationships with Maker-Space, Tip Loop and Capsule Surge without assuming shared sites, ownership or agreements.',
-         'Linked public plans; proposed contacts; 7-Mile needs; transport distances; service costs; legal operators; scope and permissions',
+         'Linked public plans; proposed contacts; 7 Mile needs; transport distances; service costs; legal operators; scope and permissions',
          'Separate site and operator register; repair training and tool-loan possibilities; consentful recovered-material handover; visiting-worker and specialist-stay compatibility; optional local-compute brief; transport and scheduling; proposed agreement and responsibility matrix; source conflicts; confirm defer or decline choices',
-         'Maker-Space Dunwich and site-neutral Capsule Surge are not established at 7-Mile; no clinical service compute rack or partner commitment is inferred; older financial C-Hour framing is excluded',
+         'Maker-Space Dunwich and site-neutral Capsule Surge are not established at 7 Mile; no clinical service compute rack or partner commitment is inferred; older financial C-Hour framing is excluded',
          'seven-mile, maker, tip-loop, tip-governance, capsule, capsule-boundaries, set-node', 'D12, D13, D31, D40'),
         ('D42', 'Commons water harvesting and site services plan', 'Land & approvals',
          'Coordinate commons, water harvesting and the service loads behind homes, gardens, kitchens and visitor places.',
@@ -137,7 +137,7 @@ def customise(doc, task, ref, docs, tasks, checklists, base, refs):
         ('T77','Record cultural directions for ceremony yarning and gathering','Culture & gatherings','Prepare','D39','T02, T55','Relevant cultural decision holders shape uses access and sensitive areas; restricted directions stay private.'),
         ('T78','Plan shade access quiet separation and gathering services','Culture & gatherings','Draft','D39','T32, T77','The roughly 8000 m2 concept area has a needs brief; attendance is assessed separately from area.'),
         ('T79','Agree gathering calendar host roles and recording permissions','Culture & gatherings','Decide','D39','T35, T45, T78','Cultural gatherings teaching and public offerings have distinct permissions host arrangements and scheduling.'),
-        ('T80','Choose first making repair and tool-sharing activities','Making & learning','Decide','D40','T44, T53','A small 7-Mile workshop scope records users mentors and tools; the separate Dunwich proposal is identified.'),
+        ('T80','Choose first making repair and tool-sharing activities','Making & learning','Decide','D40','T44, T53','A small 7 Mile workshop scope records users mentors and tools; the separate Dunwich proposal is identified.'),
         ('T81','Plan workshop zones storage induction and material intake','Making & learning','Draft','D40','T60, T80','Clean and dirty zones tool stewards borrowing and consentful material intake have practical routines.'),
         ('T82','Prepare a supervised repair and learning session','Making & learning','Prepare','D40','T43, T81','The session brief names mentors permitted tools safety arrangements costs and outcome records for review before running.'),
         ('T83','Map separate Maker-Space Tip Loop and Capsule Surge interfaces','Connected projects','Prepare','D41','T53','The register distinguishes proposed sites operators needs and source conflicts; no partnership or co-location is asserted.'),
@@ -207,7 +207,7 @@ def customise(doc, task, ref, docs, tasks, checklists, base, refs):
         ('kitchen','Shared kitchen cold storage and amenities','A shared kitchen cold storage and three amenity blocks connect daily living gatherings and guests.','capacity',['D37'],['T71','T72','T73'],'C13','Shared facilities'),
         ('growing','Food forest orchard nursery and Tower Farm','Food forest bush orchard gardens bush tucker nursery and the Tower Farm and Seedling Hub have distinct growing plans.','capacity',['D38'],['T74','T75','T76'],'C13','Growing & commons'),
         ('culture','Ceremony and cultural grounds','Ceremony yarning teaching and gathering follow relevant Noonuccal direction, with room for restricted and public uses.','layout',['D39','D02'],['T77','T78','T79'],'C14','Culture & gatherings'),
-        ('making','Making repair and learning','A suitable 7-Mile work area starts with useful repair tool sharing material sorting and supervised learning.','related-labs',['D40'],['T80','T81','T82'],'C14','Making & learning'),
+        ('making','Making repair and learning','A suitable 7 Mile work area starts with useful repair tool sharing material sorting and supervised learning.','related-labs',['D40'],['T80','T81','T82'],'C14','Making & learning'),
         ('links','Separate labs and service interfaces','Maker-Space Tip Loop and Capsule Surge offer useful ideas and possible interfaces, each with its own site and operating choices.','related-labs',['D41','D13'],['T83','T84','T85'],'C15','Connected projects'),
         ('commons','Commons water harvesting and services','Commons water harvesting household loads gardens food service and shared facilities need one coordinated service plan.','capacity',['D42'],['T86','T87','T88'],'C12','Growing & commons'),
         ('stages','Stages and operating decisions','Work from cultural direction and on-ground records into a selected stage, with permanent living cultural activities and stays considered separately.','layout',['D19','D29','D30'],['T33','T49','T51'],'C08','Land & approvals'),
@@ -237,13 +237,13 @@ def customise(doc, task, ref, docs, tasks, checklists, base, refs):
     return dict(themes=themes,estimates=register,provenance=provenance)
 
 def write_mapping(root, data):
-    text = '# Original 7-Mile plan to administration map\n\nReviewed 10 October 2026. Original concept: '+ORIGINAL+'\n\nThe original plan includes permanent community living, medium-term residencies, short stays, ceremony, food growing, making and learning. Founder corrections take precedence over older source language.\n\n## Concept to work\n\n| Original element | Documents | Tasks | Checklist | Source section |\n| --- | --- | --- | --- | --- |\n'
+    text = '# Original 7 Mile plan to administration map\n\nReviewed 10 October 2026. Original concept: '+ORIGINAL+'\n\nThe original plan includes permanent community living, medium-term residencies, short stays, ceremony, food growing, making and learning. Founder corrections take precedence over older source language.\n\n## Concept to work\n\n| Original element | Documents | Tasks | Checklist | Source section |\n| --- | --- | --- | --- | --- |\n'
     for t in data['themes']:
         text += '| '+t['title']+' | '+', '.join(t['documents'])+' | '+', '.join(t['tasks'])+' | '+t['checklist']+' | [Original]('+t['source']+') |\n'
     text += '\n## Working quantities\n\n| Element | Original figure | Interpretation | Document |\n| --- | --- | --- | --- |\n'
     for e in data['estimates']:
         text += '| '+e['element']+' | '+e['original']+' | '+e['interpretation']+' | '+e['document']+' |\n'
-    text += '\n## Source corrections and interfaces\n\n7-Mile is on a native title claim. Specific claim records, mapped boundaries and existing agreements remain inputs. C-Hours have no financial aspect. Maker-Space, Tip Loop and Capsule Surge remain distinct proposals; no shared location, ownership, clinical service or compute installation is inferred.\n\nThe Tip Loop governance page contains older financial issuance and redemption language. This is excluded from 7-Mile drafting. The Capsule Surge model has no nominated site. The Maker-Space location proposal discusses Dunwich / Goompi.\n\n## Staging\n\nSource reading and needs briefs proceed alongside entity decisions. Site preparation follows actual permissions. Layout and service options inform the chosen first stage. Procurement follows evidence and funding decisions. Only briefs relevant to that stage enter its release pack; later concept works are not blanket prerequisites for a small cultural activity.\n'
+    text += '\n## Source corrections and interfaces\n\n7 Mile is on a native title claim. Specific claim records, mapped boundaries and existing agreements remain inputs. C-Hours have no financial aspect. Maker-Space, Tip Loop and Capsule Surge remain distinct proposals; no shared location, ownership, clinical service or compute installation is inferred.\n\nThe Tip Loop governance page contains older financial issuance and redemption language. This is excluded from 7 Mile drafting. The Capsule Surge model has no nominated site. The Maker-Space location proposal discusses Dunwich / Goompi.\n\n## Staging\n\nSource reading and needs briefs proceed alongside entity decisions. Site preparation follows actual permissions. Layout and service options inform the chosen first stage. Procurement follows evidence and funding decisions. Only briefs relevant to that stage enter its release pack; later concept works are not blanket prerequisites for a small cultural activity.\n'
     (root/'docs/ORIGINAL-PLAN-MAPPING.md').write_text(text)
     b = io.StringIO(); w = csv.DictWriter(b,fieldnames=['element','original','interpretation','document']); w.writeheader(); w.writerows(data['estimates'])
     (root/'estimates.csv').write_text(b.getvalue())

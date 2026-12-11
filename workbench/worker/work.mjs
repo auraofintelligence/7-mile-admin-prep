@@ -49,7 +49,7 @@ export async function workRoutes(req, env, path, me) {
     readable();
     const [tasks, desks, formation, settings, pending] = await Promise.all([
       db.prepare('SELECT * FROM task_state').all(), db.prepare('SELECT * FROM desk_state').all(),
-      db.prepare('SELECT * FROM formation_state').all(), db.prepare('SELECT key,value FROM settings').all(),
+      db.prepare('SELECT * FROM formation_state').all(), db.prepare("SELECT key,value FROM settings WHERE key!='setup_link'").all(),
       db.prepare("SELECT COUNT(*) AS n FROM consents WHERE outcome='pending'").first()]);
     return json({ tasks: tasks.results, desks: desks.results, formation: formation.results,
       settings: Object.fromEntries(settings.results.map(s => [s.key, s.value])), pendingConsents: pending?.n || 0 });
@@ -217,7 +217,7 @@ export async function workRoutes(req, env, path, me) {
     const q = sql => db.prepare(sql).all().then(r => r.results);
     const [tasks, desks, formation, records, consents, settings, accounts, audit] = await Promise.all([
       q('SELECT * FROM task_state'), q('SELECT * FROM desk_state'), q('SELECT * FROM formation_state'), q('SELECT * FROM records'),
-      q('SELECT * FROM consents'), q('SELECT * FROM settings'),
+      q('SELECT * FROM consents'), q("SELECT * FROM settings WHERE key!='setup_link'"),
       q('SELECT id,username,display_name,role,state,created_utc,activated_utc FROM accounts'), q('SELECT * FROM audit ORDER BY seq')]);
     await auditStatement(db, me, 'exported', 'workbench', null).run();
     return json({ format: EXPORT_FORMAT, exportedAt: now(), planTasks: TASKS.length, tasks, desks, formation,

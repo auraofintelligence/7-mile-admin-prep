@@ -2,10 +2,11 @@
 // peppered PBKDF2, hashed session tokens, 24-hour invitation links shared by hand.
 import { fail, json, now, epoch, id, payload, field, requireRole, auditStatement } from './shared.mjs';
 import { ROLE_KEYS, CULTURAL_ROLE } from './model.mjs';
+import { mailReady, emailOwner } from './mailer.mjs';
 
 const enc = new TextEncoder();
 export const COOKIE = '__Host-sm_session';
-const SESSION_HOURS = 8, INVITE_HOURS = 24, PBKDF2 = 100000;
+const SESSION_HOURS = 8, INVITE_HOURS = 24, SETUP_MINUTES = 60, SETUP_GAP_MINUTES = 10, PBKDF2 = 100000;
 const hex = buf => Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
 const random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const hash = async v => hex(await crypto.subtle.digest('SHA-256', enc.encode(v)));
@@ -59,24 +60,52 @@ export async function authRoutes(req, env, path, me) {
 
   if (path === '/api/session' && m === 'GET') {
     const accounts = env.DB ? (await db.prepare('SELECT COUNT(*) AS n FROM accounts').first())?.n || 0 : 0;
-    return json({ authenticated: !!me, identity: me, authReady: configured(env), needsSetup: accounts === 0 });
+    return json({ authenticated: !!me, identity: me, authReady: configured(env), needsSetup: accounts === 0,
+      setupByEmail: accounts === 0 && mailReady(env), setupByKey: accounts === 0 && typeof env.BOOTSTRAP_KEY === 'string' && env.BOOTSTRAP_KEY.length >= 32 });
+  }
+
+  // First use: email a one-time setup link to the owner's verified address. Nobody else can receive it.
+  if (path === '/api/auth/setup-link' && m === 'POST') {
+    requireConfigured(env);
+    if (!mailReady(env)) fail(503, 'Email is not set up for this workbench.', 'mail_off');
+    if ((await db.prepare('SELECT COUNT(*) AS n FROM accounts').first())?.n) fail(409, 'The Webmaster already exists. Sign in instead.', 'already_set_up');
+    await rateLimit(req, db, 'setup-link', 3);
+    const prev = await db.prepare("SELECT value FROM settings WHERE key='setup_link'").first();
+    const sentAt = prev ? JSON.parse(prev.value).sent : 0;
+    if (epoch() - sentAt < SETUP_GAP_MINUTES * 60) fail(429, 'A setup link was sent in the last 10 minutes. Check the inbox, including spam.', 'recently_sent');
+    const token = random(32), t = epoch();
+    await db.prepare("INSERT INTO settings(key,value,updated_utc,updated_by) VALUES('setup_link',?,?,'system') ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_utc=excluded.updated_utc")
+      .bind(JSON.stringify({ digest: await hash(token), expires: t + SETUP_MINUTES * 60, sent: t }), now()).run();
+    const link = new URL(req.url).origin + '/#setup=' + token;
+    await emailOwner(env, { subject: '7 Mile Workbench: set up the Webmaster account',
+      text: `Open this link to create the Webmaster account for the 7 Mile Workbench:\n\n${link}\n\nIt works once, expires in ${SETUP_MINUTES} minutes, and stops working as soon as a Webmaster exists.\nIf you didn't ask for this, ignore it; nothing happens until the link is used.` });
+    await auditStatement(db, null, 'setup_link_emailed', 'account', null).run();
+    return json({ ok: true, sent: true });
   }
 
   if (path === '/api/auth/bootstrap' && m === 'POST') {
     requireConfigured(env);
-    if (typeof env.BOOTSTRAP_KEY !== 'string' || env.BOOTSTRAP_KEY.length < 32) fail(503, 'Webmaster setup is not switched on.', 'bootstrap_off');
     const b = await payload(req), username = field(b.username, 40).toLowerCase();
     if (!validName(username) || !strong(b.password)) fail(400, 'Choose a username and a password of at least 10 characters.', 'invalid_setup');
     await rateLimit(req, db, 'bootstrap', 5);
-    if (!constantEqual(await hash(field(b.bootstrapKey, 500)), await hash(env.BOOTSTRAP_KEY))) fail(403, 'The setup key is incorrect.', 'bad_key');
+    const setupToken = field(b.setupToken, 100);
+    if (/^[a-f0-9]{64}$/.test(setupToken)) {
+      const row = await db.prepare("SELECT value FROM settings WHERE key='setup_link'").first();
+      const v = row ? JSON.parse(row.value) : null;
+      if (!v || v.expires <= epoch() || !constantEqual(await hash(setupToken), v.digest)) fail(403, 'This setup link has expired or was already used. Ask for a new one.', 'bad_setup_link');
+    } else {
+      if (typeof env.BOOTSTRAP_KEY !== 'string' || env.BOOTSTRAP_KEY.length < 32) fail(503, 'Use the emailed setup link.', 'bootstrap_off');
+      if (!constantEqual(await hash(field(b.bootstrapKey, 500)), await hash(env.BOOTSTRAP_KEY))) fail(403, 'The setup key is incorrect.', 'bad_key');
+    }
     const salt = random(16), at = now(), uid = id();
     const [ins] = await db.batch([
       db.prepare("INSERT INTO accounts(id,username,display_name,role,state,password_salt,password_verifier,created_utc,activated_utc) SELECT ?,?,?,'webmaster','active',?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM accounts)")
         .bind(uid, username, field(b.displayName, 80) || 'Webmaster', salt, await verifier(b.password, salt, env.AUTH_PEPPER), at, at),
-      auditStatement(db, { id: uid, role: 'webmaster' }, 'webmaster_set_up', 'account', uid)
+      auditStatement(db, { id: uid, role: 'webmaster' }, 'webmaster_set_up', 'account', uid),
+      db.prepare("DELETE FROM settings WHERE key='setup_link'")
     ]);
     if (ins.meta.changes !== 1) fail(409, 'The Webmaster already exists. Sign in instead.', 'already_set_up');
-    return json({ ok: true, notice: 'Remove BOOTSTRAP_KEY from Cloudflare secrets now.' }, 201);
+    return json({ ok: true, notice: env.BOOTSTRAP_KEY ? 'Webmaster created. Remove BOOTSTRAP_KEY from Cloudflare secrets now.' : 'Webmaster created. Sign in below.' }, 201);
   }
 
   if (path === '/api/auth/login' && m === 'POST') {

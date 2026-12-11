@@ -43,12 +43,19 @@
     </form>
     <form id="form-setup" hidden>
       <h2>Set up the Webmaster</h2>
-      <p>First use only. Needs the setup key from Cloudflare secrets.</p>
-      <label>Setup key<input name="bootstrapKey" type="password" autocomplete="off" required></label>
-      <label>Username<input name="username" autocomplete="username" required></label>
-      <label>Display name<input name="displayName" value="Webmaster"></label>
-      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
-      <button type="submit">Create Webmaster</button>
+      <div id="setup-email" hidden>
+        <p>First use only. A one-time setup link goes to the owner's email address. It expires in an hour.</p>
+        <button type="button" id="send-setup">Email me a setup link</button>
+      </div>
+      <div id="setup-fields" hidden>
+        <p>Choose the Webmaster's username and password. This link works once.</p>
+        <label id="key-label" hidden>Setup key<input name="bootstrapKey" type="password" autocomplete="off"></label>
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Display name<input name="displayName" value="Webmaster"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+        <button type="submit">Create Webmaster</button>
+      </div>
+      <p class="small" id="use-key" hidden><a href="#" id="use-key-link">Use a setup key instead</a></p>
     </form>
   </section>
 

@@ -10,6 +10,10 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  "preview_urls": false,
+  // Owner email: the destination is fixed here, so the Worker can only ever email this verified address.
+  "send_email": [{ "name": "OWNER_EMAIL", "destination_address": "sbt4183@gmail.com" }],
+  "vars": { "MAIL_FROM": "alerts@sandysportsclub.com", "OWNER_ADDRESS": "sbt4183@gmail.com" },
   "d1_databases": [
     {
       "binding": "DB",
@@ -20,5 +24,5 @@
   ]
   // Secrets (set in Cloudflare, never in this file):
   //   AUTH_PEPPER    – 32+ random characters, set once and never changed
-  //   BOOTSTRAP_KEY  – 32+ random characters, only until the Webmaster account exists, then delete
+  //   BOOTSTRAP_KEY  – optional; the emailed setup link replaces it
 }

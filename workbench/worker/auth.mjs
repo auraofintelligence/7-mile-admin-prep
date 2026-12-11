@@ -6,7 +6,7 @@ import { mailReady, emailOwner } from './mailer.mjs';
 
 const enc = new TextEncoder();
 export const COOKIE = '__Host-sm_session';
-const SESSION_HOURS = 8, INVITE_HOURS = 24, SETUP_MINUTES = 60, SETUP_GAP_MINUTES = 10, PBKDF2 = 100000;
+const SESSION_HOURS = 8, INVITE_HOURS = 24, SETUP_MINUTES = 24 * 60, SETUP_GAP_MINUTES = 10, PBKDF2 = 100000;
 const hex = buf => Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
 const random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const hash = async v => hex(await crypto.subtle.digest('SHA-256', enc.encode(v)));
@@ -78,7 +78,7 @@ export async function authRoutes(req, env, path, me) {
       .bind(JSON.stringify({ digest: await hash(token), expires: t + SETUP_MINUTES * 60, sent: t }), now()).run();
     const link = new URL(req.url).origin + '/#setup=' + token;
     await emailOwner(env, { subject: '7 Mile Workbench: set up the Webmaster account',
-      text: `Open this link to create the Webmaster account for the 7 Mile Workbench:\n\n${link}\n\nIt works once, expires in ${SETUP_MINUTES} minutes, and stops working as soon as a Webmaster exists.\nIf you didn't ask for this, ignore it; nothing happens until the link is used.` });
+      text: `Open this link to create the Webmaster account for the 7 Mile Workbench:\n\n${link}\n\nIt works once, expires in 24 hours, and stops working as soon as a Webmaster exists.\nIf you didn't ask for this, ignore it; nothing happens until the link is used.` });
     await auditStatement(db, null, 'setup_link_emailed', 'account', null).run();
     return json({ ok: true, sent: true });
   }

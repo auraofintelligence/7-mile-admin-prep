@@ -1,4 +1,4 @@
-# Original 7-Mile plan to administration map
+# Original 7 Mile plan to administration map
 
 Reviewed 10 October 2026. Original concept: https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html
 
@@ -44,9 +44,9 @@ The original plan includes permanent community living, medium-term residencies, 
 
 ## Source corrections and interfaces
 
-7-Mile is on a native title claim. Specific claim records, mapped boundaries and existing agreements remain inputs. C-Hours have no financial aspect. Maker-Space, Tip Loop and Capsule Surge remain distinct proposals; no shared location, ownership, clinical service or compute installation is inferred.
+7 Mile is on a native title claim. Specific claim records, mapped boundaries and existing agreements remain inputs. C-Hours have no financial aspect. Maker-Space, Tip Loop and Capsule Surge remain distinct proposals; no shared location, ownership, clinical service or compute installation is inferred.
 
-The Tip Loop governance page contains older financial issuance and redemption language. This is excluded from 7-Mile drafting. The Capsule Surge model has no nominated site. The Maker-Space location proposal discusses Dunwich / Goompi.
+The Tip Loop governance page contains older financial issuance and redemption language. This is excluded from 7 Mile drafting. The Capsule Surge model has no nominated site. The Maker-Space location proposal discusses Dunwich / Goompi.
 
 ## Staging
 

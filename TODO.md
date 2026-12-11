@@ -1,4 +1,4 @@
-# 7-Mile task register
+# 7 Mile task register
 
 Seeded status: To do. Each item closes against the stated evidence, not merely a drafted file. Public changes follow the agreed review process.
 

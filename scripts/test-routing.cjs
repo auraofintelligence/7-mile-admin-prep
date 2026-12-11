@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const prefix=fs.readFileSync(path.join(root,'app.js'),'utf8').split('const docid=')[0];
 function resolve(pathname,page){return vm.runInNewContext(prefix+'\nfile;', {window:{PLAN:{}},location:{pathname},document:{body:{dataset:page?{page}:{} }}})}
-for(const route of ['plan','tasks','documents','checklists','references','agencies','decisions','sitemap','document-D01']){
+for(const route of ['plan','tasks','documents','checklists','committee','webmaster','references','agencies','decisions','sitemap','document-D01']){
  for(const url of ['/'+route,'/'+route+'.html','/'+route+'/','/7-mile-admin-prep/'+route+'.html'])assert.equal(resolve(url),route+'.html',url);
 }
 assert.equal(resolve('/'),'index.html');

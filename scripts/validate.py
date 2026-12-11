@@ -27,7 +27,7 @@ for t in p['themes']:
 for e in p['estimates']:assert e['document'] in ids
 assert (D/'plan.html').exists()
 assert len(p['themes'])==13
-assert all('permanent residents' in d['prompt'] and '7-Mile is on a native title claim' in d['prompt'] for d in p['docs'])
+assert all('permanent residents' in d['prompt'] and '7 Mile is on a native title claim' in d['prompt'] for d in p['docs'])
 class Links(HTMLParser):
  def handle_starttag(self,tag,attrs):
   for k,v in attrs:

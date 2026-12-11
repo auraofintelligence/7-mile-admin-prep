@@ -1,6 +1,6 @@
 # Agency directory
 
-Local, state and federal roles for 7-Mile. Oodgeroo and Bowman are electoral contexts; statutory applications follow agency remit.
+Local, state and federal roles for 7 Mile. Oodgeroo and Bowman are electoral contexts; statutory applications follow agency remit.
 
 | Agency | Level | Role | Useful question | Source |
 | --- | --- | --- | --- | --- |

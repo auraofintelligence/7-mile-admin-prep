@@ -2,7 +2,7 @@
 
 | Decision | Current working position | Evidence or decision still needed |
 | --- | --- | --- |
-| Scope | 7-Mile only | Specific first-stage activities |
+| Scope | 7 Mile only | Specific first-stage activities |
 | Entities | Not-for-profit plus commercial vehicle | Adopt legal forms and legal names |
 | Indigenous control | Majority in both; member control in not-for-profit | Membership, shares, votes and durable control design |
 | ORIC route | Working option for not-for-profit | Founders approve rule book and registration pathway |

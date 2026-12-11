@@ -1,24 +1,31 @@
-# 7-Mile planning and administration
+# 7 Mile planning and administration
 
 Public workbench: **https://auraofintelligence.github.io/7-mile-admin-prep/**
 
-A focused establishment and operating preparation hub for an Indigenous-led 7-Mile project on Minjerribah / North Stradbroke Island, Queensland. It brings together a proposed not-for-profit and Indigenous-majority commercial entity, permanent community living, cultural activities, food growing, making, medium-term residencies and short stays.
+The work needed to bring the Noonuccal-led 7 Mile concept to life on Minjerribah / North Stradbroke Island: permanent homes, medium-term residencies, short stays, ceremony, gardens and making. **What could sit on the land** lives on the [7 Mile concept page](https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html). **How to get there** lives here.
 
-## Included
+## How it is organised
 
-- 52 responsive pages: nine main destinations and 43 individual document pages.
-- 91 tasks with phases, dependencies, document links and completion evidence.
-- 43 document briefs with inputs, content and review checklists, source links and individual AI master prompts.
-- 15 establishment and readiness checklists.
-- 43 references, including official template download links and comparison sources.
-- 14 local, state and federal agency entries with remits and useful questions.
-- Generated landlocked bushland hero artwork on every page and a generated favicon.
-- Site tree, footer previous/next links and a floating return-to-top button.
-- Browser-local task/checklist notes, working-note JSON export/import, and seeded CSV/JSON downloads.
+- **Five stages, in order:** Agree the purpose → Learn the land → Set up the bodies → Shape a first stage → Open and operate. Every task belongs to one stage; the overview shows the next open task in each.
+- **Committee desks:** ten desks on the Sandy Sports Club committee model (meetings and decisions, cultural direction liaison, land and approvals, homes and facilities, growing, making, entities, money, operations, notices). The Webmaster holds each desk until the 7 Mile group names who takes it.
+- **Webmaster profile:** what the interim Webmaster (Strange But True) does and does not do, common jobs with links to the real screens, and a handover checklist.
+- **Supporting tools:** 91 tasks, 43 document briefs, 15 checklists, references, agencies and a decision record.
+
+Main navigation: Overview · Tasks · Documents · Committee · Webmaster · References · Records. Original plan, Checklists, Agencies and the Site tree are linked from inside those pages.
+
+## Handover path
+
+1. The 7 Mile group decides whether to join Ready S.E.T. Co-op as a local group.
+2. The Webmaster lists 7 Mile as a local group in the [co-op portal](https://readysetco-op.com/portal.html).
+3. The group names desk holders; the Webmaster prepares private 24-hour committee invitations.
+4. Accepted desks move across with their tasks, documents and notes, using the Sandy Sports committee desks planned for the co-op portal.
+5. 7 Mile notices go through a moderated workspace on the [Straddie Noticeboard Network](https://snn.readysetco-op.com/).
+
+This public site has no sign-in and holds no private records. Desk holders, task status and checklist ticks are browser-local working notes with JSON export and import.
 
 ## Original plan customisation
 
-The Original plan page maps 13 elements of the existing [7-Mile concept](https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html) into documents, tasks and checklists. It preserves permanent living, small-cluster layout, the proposed expandable-building and flexible-place mixes, existing dwelling transition, clean-up, shared kitchen and amenities, ceremony grounds, food forest, orchard, nursery, Tower Farm, commons and water harvesting.
+The Original plan page maps 13 elements of the existing [7 Mile concept](https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html) into documents, tasks and checklists. It preserves permanent living, small-cluster layout, the proposed expandable-building and flexible-place mixes, existing dwelling transition, clean-up, shared kitchen and amenities, ceremony grounds, food forest, orchard, nursery, Tower Farm, commons and water harvesting.
 
 `docs/ORIGINAL-PLAN-MAPPING.md` records the source-to-work mapping and quantity checks. `scripts/seven_mile_specific.py` maintains the customisation. Concept estimates remain separate from actual procurement, surveyed boundaries and operating capacity. The original rounded figures total about 54,259 m2 against about 54,228 m2 for 13.4 acres; the difference is visible rather than silently adjusted.
 
@@ -32,7 +39,7 @@ Drafting and accounting setup are handled in-house. QYAC-assisted review through
 
 **C-Hours have no financial aspect.** No conversion, tradable value, financial backing, wage substitution or financial claim is included. The latest express correction overrides older financial material in the supplied source pack.
 
-The site is landlocked. The artwork is generated concept art, not photography of the actual property. 7-Mile is on a native title claim. Claim records, mapped boundaries, cultural permissions, existing agreements, survey, approvals and occupancy capacity are recorded in the land evidence pack. Temporary structures are not assumed exempt from approvals.
+The site is landlocked. The artwork is generated concept art, not photography of the actual property. 7 Mile is on a native title claim. Claim records, mapped boundaries, cultural permissions, existing agreements, survey, approvals and occupancy capacity are recorded in the land evidence pack. Temporary structures are not assumed exempt from approvals.
 
 ## Files and maintenance
 

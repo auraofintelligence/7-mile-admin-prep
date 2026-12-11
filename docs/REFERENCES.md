@@ -45,7 +45,7 @@ Current member and former-member spreadsheet.
 
 ## ORIC public register: comparable rule books
 
-Find comparable cultural and tourism corporations and their filed rules. A filed rule book is a comparator, not proof of suitability for 7-Mile.
+Find comparable cultural and tourism corporations and their filed rules. A filed rule book is a comparator, not proof of suitability for 7 Mile.
 
 - [Source page](https://www.oric.gov.au/corporations-and-registers/register-corporations)
 
@@ -179,7 +179,7 @@ Initial protected-matters screening. The output does not replace an impact asses
 
 - [Source page](https://www.dcceew.gov.au/environment/epbc/protected-matters-search-tool)
 
-## Existing 7-Mile concept
+## Existing 7 Mile concept
 
 Existing public concept: cultural activities, gardens, making, residencies and stays. Area and capacity figures are rough exercises, not survey or approval evidence.
 
@@ -187,7 +187,7 @@ Existing public concept: cultural activities, gardens, making, residencies and s
 
 ## Minjerribah network site map
 
-Context only. This administration hub remains scoped to 7-Mile.
+Context only. This administration hub remains scoped to 7 Mile.
 
 - [Source page](https://auraofintelligence.github.io/multi-site-Minjerribah-network/sitemap.html)
 
@@ -199,6 +199,6 @@ Proposed administration, employment and training interface; confirm legal identi
 
 ## Ready S.E.T. Co-op Trust Hub
 
-Related service pathway; not evidence of an executed 7-Mile service agreement.
+Related service pathway; not evidence of an executed 7 Mile service agreement.
 
 - [Source page](https://auraofintelligence.github.io/ready-set-co-op-trust-hub/)

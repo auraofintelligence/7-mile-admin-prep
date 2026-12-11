@@ -1,0 +1,10 @@
+{
+  "name": "seven-mile-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-plan": "node scripts/sync-plan.mjs",
+    "test": "node --test --no-warnings tests/workbench.test.mjs",
+    "check": "node scripts/sync-plan.mjs && node --check public/app.js && node --test --no-warnings tests/workbench.test.mjs"
+  }
+}

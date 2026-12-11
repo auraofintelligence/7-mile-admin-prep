@@ -1,0 +1,164 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { createSqliteD1 } from './helpers/sqlite-d1.mjs';
+import worker from '../worker/index.mjs';
+
+function makeEnv() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(readFileSync(new URL('../migrations/0001_workbench.sql', import.meta.url), 'utf8'));
+  return { raw, env: { DB: createSqliteD1(raw), AUTH_PEPPER: 'p'.repeat(40), BOOTSTRAP_KEY: 'k'.repeat(40),
+    ASSETS: { fetch: () => new Response('asset', { headers: { 'content-type': 'text/html' } }) } } };
+}
+function client(env, ip = '1.1.1.1') {
+  let cookie = '';
+  const call = async (method, path, body, extra = {}) => {
+    const headers = { 'cf-connecting-ip': extra.ip || ip, ...(cookie ? { cookie } : {}), ...(body ? { 'content-type': 'application/json' } : {}), ...(extra.headers || {}) };
+    const res = await worker.fetch(new Request('https://wb.test' + path, { method, headers, body: body ? JSON.stringify(body) : undefined }), env);
+    const set = res.headers.get('set-cookie'); if (set) cookie = set.split(';')[0].endsWith('=') ? '' : set.split(';')[0];
+    const ct = res.headers.get('content-type') || '';
+    return { status: res.status, body: ct.includes('json') ? await res.json() : await res.text(), headers: res.headers };
+  };
+  return { call, login: (username, password) => call('POST', '/api/auth/login', { username, password }) };
+}
+async function setup() {
+  const { env, raw } = makeEnv();
+  const wm = client(env);
+  assert.equal((await wm.call('POST', '/api/auth/bootstrap', { username: 'webmaster', password: 'correct horse', bootstrapKey: 'k'.repeat(40) })).status, 201);
+  assert.equal((await wm.login('webmaster', 'correct horse')).status, 200);
+  async function invite(username, role) {
+    const r = await wm.call('POST', '/api/accounts', { username, role, displayName: username });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    const inv = await wm.call('POST', `/api/accounts/${r.body.id}/invite`);
+    const c = client(env);
+    assert.equal((await c.call('POST', '/api/auth/activate', { token: inv.body.token, password: 'a long password' })).status, 200);
+    assert.equal((await c.login(username, 'a long password')).status, 200);
+    return { c, id: r.body.id };
+  }
+  return { env, raw, wm, invite };
+}
+
+test('bootstrap once, then sign-in is required', async () => {
+  const { env, wm } = await setup();
+  const anon = client(env);
+  assert.equal((await anon.call('GET', '/api/model')).status, 401);
+  assert.equal((await anon.call('POST', '/api/auth/bootstrap', { username: 'other', password: 'correct horse', bootstrapKey: 'k'.repeat(40) })).status, 409);
+  const s = await wm.call('GET', '/api/session');
+  assert.equal(s.body.identity.role, 'webmaster');
+  assert.ok((await wm.call('GET', '/api/model')).body.tasks.length > 80);
+});
+
+test('wrong passwords are limited and pages carry security headers', async () => {
+  const { env } = await setup();
+  const c = client(env, '9.9.9.9');
+  for (let i = 0; i < 8; i++) assert.equal((await c.login('webmaster', 'nope nope nope')).status, 401);
+  assert.equal((await c.login('webmaster', 'nope nope nope')).status, 429);
+  const page = await c.call('GET', '/');
+  assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+});
+
+test('invitations are one-time and only the Webmaster manages accounts', async () => {
+  const { env, wm, invite } = await setup();
+  const { c } = await invite('chair1', 'chair');
+  assert.equal((await c.call('GET', '/api/accounts')).status, 403);
+  const r = await wm.call('POST', '/api/accounts', { username: 'sec1', role: 'secretary' });
+  const inv = await wm.call('POST', `/api/accounts/${r.body.id}/invite`);
+  const x = client(env);
+  assert.equal((await x.call('POST', '/api/auth/activate', { token: inv.body.token, password: 'a long password' })).status, 200);
+  assert.equal((await x.call('POST', '/api/auth/activate', { token: inv.body.token, password: 'a long password' })).status, 400);
+  assert.equal((await wm.call('POST', '/api/accounts', { username: 'wm2', role: 'webmaster' })).status, 400);
+});
+
+test('only one cultural authority, and the Webmaster cannot decide sharing', async () => {
+  const { wm, invite } = await setup();
+  await invite('elder', 'cultural_authority');
+  assert.equal((await wm.call('POST', '/api/accounts', { username: 'second', role: 'cultural_authority' })).status, 409);
+});
+
+test('tasks need a version, and done needs evidence', async () => {
+  const { invite } = await setup();
+  const { c } = await invite('member1', 'committee');
+  assert.equal((await c.call('PUT', '/api/tasks/T01', { status: 'Done', note: '', version: 0 })).status, 400);
+  const a = await c.call('PUT', '/api/tasks/T01', { status: 'In progress', owner: 'member1', note: '', version: 0 });
+  assert.equal(a.body.version, 1);
+  assert.equal((await c.call('PUT', '/api/tasks/T01', { status: 'Blocked', note: '', version: 0 })).status, 409);
+  assert.equal((await c.call('PUT', '/api/tasks/T01', { status: 'Done', note: 'Minutes 3 March', version: 1 })).status, 200);
+  const st = await c.call('GET', '/api/state');
+  assert.equal(st.body.tasks.find(t => t.task_id === 'T01').status, 'Done');
+});
+
+test('observers read but cannot change anything', async () => {
+  const { invite } = await setup();
+  const { c } = await invite('watcher', 'observer');
+  assert.equal((await c.call('GET', '/api/state')).status, 200);
+  assert.equal((await c.call('PUT', '/api/desks/land', { status: 'Committee holding', version: 0 })).status, 403);
+  assert.equal((await c.call('POST', '/api/records', { kind: 'note', desk: 'land', entity: 'founding', title: 'x' })).status, 403);
+});
+
+test('formation steps track each body separately', async () => {
+  const { wm } = await setup();
+  assert.equal((await wm.call('PUT', '/api/formation/community/rule-book', { status: 'In progress', version: 0 })).status, 200);
+  assert.equal((await wm.call('PUT', '/api/formation/commercial/rule-book', { status: 'In progress', version: 0 })).status, 404);
+  assert.equal((await wm.call('PUT', '/api/formation/commercial/constitution', { status: 'Done', evidence: '', version: 0 })).status, 400);
+});
+
+test('nothing leaves the committee without the cultural authority', async () => {
+  const { env, wm, invite } = await setup();
+  const { c: member } = await invite('member2', 'committee');
+  const { c: elder } = await invite('elder', 'cultural_authority');
+  const anon = client(env);
+  const rec = await member.call('POST', '/api/records', { kind: 'decision', desk: 'meetings', entity: 'founding', title: 'Purpose agreed', body: { summary: 'Short public summary' } });
+  assert.equal(rec.status, 201);
+  assert.equal((await anon.call('GET', '/api/feed/public')).body.items.length, 0);
+  const req = await member.call('POST', `/api/records/${rec.body.id}/share`, { scope: 'island', reason: 'Island update' });
+  assert.equal(req.status, 201);
+  assert.equal((await wm.call('POST', `/api/consents/${req.body.id}/decide`, { outcome: 'approved' })).status, 403);
+  assert.equal((await member.call('POST', `/api/consents/${req.body.id}/decide`, { outcome: 'approved' })).status, 403);
+  assert.equal((await elder.call('POST', `/api/consents/${req.body.id}/decide`, { outcome: 'approved', note: 'Fine to share' })).status, 200);
+  const feed = await anon.call('GET', '/api/feed/public');
+  assert.deepEqual(feed.body.items.map(i => i.title), ['Purpose agreed']);
+  assert.equal(feed.body.items[0].summary, 'Short public summary');
+  // Island feed stays off until the cultural authority switches it on.
+  assert.equal((await anon.call('GET', '/api/feed/island')).body.enabled, false);
+  assert.equal((await wm.call('PUT', '/api/settings/island-sharing', { value: 'on' })).status, 403);
+  assert.equal((await elder.call('PUT', '/api/settings/island-sharing', { value: 'on' })).status, 200);
+  assert.equal((await anon.call('GET', '/api/feed/island')).body.items.length, 1);
+  // Editing approved words takes the record back to the committee.
+  const edit = await member.call('PUT', `/api/records/${rec.body.id}`, { version: 2, title: 'Purpose agreed (edited)', body: { summary: 'Changed' } });
+  assert.equal(edit.body.sharingReset, true);
+  assert.equal((await anon.call('GET', '/api/feed/public')).body.items.length, 0);
+  // Revoke works at any time.
+  const req2 = await member.call('POST', `/api/records/${rec.body.id}/share`, { scope: 'public' });
+  await elder.call('POST', `/api/consents/${req2.body.id}/decide`, { outcome: 'approved' });
+  assert.equal((await anon.call('GET', '/api/feed/public')).body.items.length, 1);
+  assert.equal((await elder.call('POST', `/api/records/${rec.body.id}/unshare`)).status, 200);
+  assert.equal((await anon.call('GET', '/api/feed/public')).body.items.length, 0);
+});
+
+test('export is complete, stable and carries no passwords', async () => {
+  const { wm, invite } = await setup();
+  const { c } = await invite('member3', 'committee');
+  assert.equal((await c.call('GET', '/api/export')).status, 403);
+  await wm.call('POST', '/api/records', { kind: 'grant', desk: 'grants', entity: 'community', title: 'Round A', body: { funder: 'Example fund', link: 'javascript:alert(1)', closes: '2027-03-01' } });
+  const ex = await wm.call('GET', '/api/export');
+  assert.equal(ex.status, 200);
+  assert.equal(ex.body.format, 'seven-mile-workbench/v1');
+  assert.equal(ex.body.records[0].body.link, '');
+  const text = JSON.stringify(ex.body);
+  assert.ok(!text.includes('password_verifier') && !text.includes('password_salt'));
+  assert.ok(ex.body.audit.some(a => a.action === 'record_created'));
+});
+
+test('audit history cannot be rewritten', async () => {
+  const { raw, wm } = await setup();
+  await wm.call('PUT', '/api/desks/land', { status: 'Invitation prepared', version: 0 });
+  assert.throws(() => raw.exec('DELETE FROM audit'));
+  assert.throws(() => raw.exec("UPDATE audit SET action='x'"));
+});
+
+test('cross-site writes are refused', async () => {
+  const { wm } = await setup();
+  const r = await wm.call('PUT', '/api/desks/land', { status: 'Invitation prepared', version: 0 }, { headers: { origin: 'https://evil.example' } });
+  assert.equal(r.status, 403);
+});

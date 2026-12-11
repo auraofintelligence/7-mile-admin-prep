@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "seven-mile-workbench",
-      "database_id": "REPLACE_AFTER_CREATING_THE_DATABASE",
+      "database_id": "a6a6287d-5ccd-4b34-b1df-631e9e1a38f3",
       "migrations_dir": "migrations"
     }
   ]

@@ -22,7 +22,7 @@ Webmaster · Chair · Deputy Chair · Secretary · Treasurer · Cultural authori
 
 ## Set up on Cloudflare
 
-1. D1 database `seven-mile-workbench`, with `migrations/0001_workbench.sql` applied. Put its id in `wrangler.jsonc`.
+1. D1 database `seven-mile-workbench`: created, schema applied, id already in `wrangler.jsonc`.
 2. Workers & Pages → Create → Import a repository → this repo, root directory `workbench`.
 3. Secrets on the Worker: `AUTH_PEPPER` and `BOOTSTRAP_KEY`, each 32+ random characters.
 4. Open the site, create the Webmaster with the setup key, then delete `BOOTSTRAP_KEY`.

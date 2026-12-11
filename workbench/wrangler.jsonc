@@ -1,0 +1,24 @@
+{
+  // 7 Mile Workbench: private committee workspace. Its own Worker and its own D1 database.
+  "name": "seven-mile-workbench",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2026-11-24",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "seven-mile-workbench",
+      "database_id": "REPLACE_AFTER_CREATING_THE_DATABASE",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Secrets (set in Cloudflare, never in this file):
+  //   AUTH_PEPPER    – 32+ random characters, set once and never changed
+  //   BOOTSTRAP_KEY  – 32+ random characters, only until the Webmaster account exists, then delete
+}

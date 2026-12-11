@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#163d32">
+<title>7 Mile Workbench</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40"><span><strong>7 Mile Workbench</strong><small>Founding committee</small></span></a>
+  <nav class="site-links" aria-label="Related">
+    <a href="https://auraofintelligence.github.io/7-mile-admin-prep/" target="_blank" rel="noopener noreferrer">Public plan ↗</a>
+    <a href="https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html" target="_blank" rel="noopener noreferrer">7 Mile concept ↗</a>
+  </nav>
+</header>
+<main id="main" class="wb-app">
+  <header class="wb-heading">
+    <p class="eyebrow">7 MILE · FOUNDING COMMITTEE WORKSPACE</p>
+    <h1>My Workbench</h1>
+    <div class="wb-toolbar"><strong id="wb-user">Checking session…</strong><button type="button" id="wb-logout" class="secondary" hidden>Sign out</button></div>
+  </header>
+  <div class="wb-status" role="status" id="wb-status" aria-live="polite">Connecting…</div>
+
+  <section id="wb-signin" class="wb-panel narrow" hidden>
+    <form id="form-login" hidden>
+      <h2>Sign in</h2>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+      <p class="small">No account? The Webmaster prepares a private invitation for each person the 7 Mile group names.</p>
+    </form>
+    <form id="form-activate" hidden>
+      <h2>Accept your invitation</h2>
+      <p>Choose a password of at least 10 characters. Your invitation works once and expires 24 hours after it was prepared.</p>
+      <label>New password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button type="submit">Set password</button>
+    </form>
+    <form id="form-setup" hidden>
+      <h2>Set up the Webmaster</h2>
+      <p>First use only. Needs the setup key from Cloudflare secrets.</p>
+      <label>Setup key<input name="bootstrapKey" type="password" autocomplete="off" required></label>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Display name<input name="displayName" value="Webmaster"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button type="submit">Create Webmaster</button>
+    </form>
+  </section>
+
+  <div id="wb-console" hidden>
+    <details class="wb-menu" id="wb-menu" open>
+      <summary><span><strong>Workbench menu</strong><small>Choose a working area</small></span><span id="wb-current">Overview</span></summary>
+      <nav class="wb-tabs" aria-label="Workbench sections">
+        <button type="button" data-tab="overview">Overview</button>
+        <button type="button" data-tab="committee">Committee room</button>
+        <button type="button" data-tab="bodies">Two bodies</button>
+        <button type="button" data-tab="decisions">Decisions and meetings</button>
+        <button type="button" data-tab="grants">Grants and investment</button>
+        <button type="button" data-tab="consent">Cultural consent <span class="badge" id="badge-consent" hidden></span></button>
+        <button type="button" data-tab="audit">Audit history</button>
+        <button type="button" data-tab="people" data-role="webmaster" hidden>People and invitations</button>
+        <button type="button" data-tab="export" data-export hidden>Export</button>
+      </nav>
+    </details>
+    <div id="wb-view"></div>
+  </div>
+</main>
+<footer class="wb-footer">
+  <p>Proposal stage. Prepared by Strange But True as Webmaster. Cultural decisions rest with the claim holder as cultural authority. Member, share and ID registers are never kept here.</p>
+</footer>
+</body>
+</html>

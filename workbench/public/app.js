@@ -85,7 +85,7 @@ async function start(identity) {
 function go(t, extra = '') { location.hash = t + extra; }
 function route() {
   const [t, arg] = location.hash.slice(1).split('/');
-  tab = ['overview', 'committee', 'bodies', 'decisions', 'grants', 'consent', 'audit', 'people', 'export'].includes(t) ? t : 'overview';
+  tab = ['overview', 'committee', 'bodies', 'decisions', 'grants', 'consent', 'audit', 'people', 'export', 'sheets'].includes(t) ? t : 'overview';
   document.querySelectorAll('.wb-tabs button').forEach(b => b.toggleAttribute('aria-current', b.dataset.tab === tab));
   $('#wb-current').textContent = document.querySelector(`.wb-tabs [data-tab="${tab}"]`)?.firstChild.textContent.trim();
   if (matchMedia('(max-width: 760px)').matches) $('#wb-menu').open = false;
@@ -95,7 +95,7 @@ function render(arg) {
   say(can.edit() ? 'Connected to the 7 Mile workbench records. Proposals are not legal decisions.' : 'View only: observers read everything and change nothing.');
   startCard();
   document.body.classList.toggle('desk-focus', tab === 'committee' && !!arg);
-  const out = ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => records(['grant'], arg), consent, audit, people, export: exporter })[tab](arg);
+  const out = ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => grants(arg), sheets: () => sheets(arg), consent, audit, people, export: exporter })[tab](arg);
   Promise.resolve(out).then(() => {
     if (view.querySelector('.view-title, .desk-head')) return;
     view.insertAdjacentHTML('afterbegin', `<h2 class="view-title">${esc($('#wb-current').textContent)}</h2>`);
@@ -145,6 +145,134 @@ function overview() {
     <div class="wb-panel accent-panel"><h3>Cultural authority</h3><p>The claim holder, one of the main directors, decides what leaves the committee. Island sharing is <strong>${S.settings.island_sharing === 'on' ? 'on' : 'off'}</strong>, and ${S.pendingConsents} request${S.pendingConsents === 1 ? ' is' : 's are'} waiting.</p>
       <p><a href="#consent">Cultural consent</a> · <a href="#bodies">Two bodies</a></p></div>
   </div>`;
+}
+
+// ---------- Grants and investment ----------
+let grantFilter = 'all';
+const bneToday = () => new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
+const niceDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+function pathWindow(p, today) {
+  if (p.closes && p.closes < today) return 'closed';
+  if (p.opens && p.opens > today) return 'soon';
+  if (p.rolling || p.opens || p.closes) return 'open';
+  return 'later';
+}
+async function grants(arg) {
+  const r = await api('/api/records').catch(e => (say(e.message, true), null)); if (!r) return;
+  const today = bneToday(), tracked = new Set(r.records.filter(x => x.kind === 'grant').map(x => x.body?.link).filter(Boolean));
+  const shown = M.grantPaths.filter(p => grantFilter === 'all' || p.body === grantFilter);
+  const groups = [['open', 'Open or rolling now'], ['soon', 'Opening soon'], ['later', 'Not scheduled yet']];
+  const card = p => { const w = pathWindow(p, today);
+    const dates = p.opens && p.opens > today ? `Opens ${niceDay(p.opens)}${p.closes ? ` · closes ${niceDay(p.closes)}` : ''}` : p.closes ? `${p.rolling ? 'Rolling until' : 'Closes'} ${niceDay(p.closes)}` : p.rolling ? 'Rolling, no closing date' : 'Dates not published';
+    return `<article class="card grant-card"><div class="card-head">${pill(BODY_LABEL[p.body], p.body === 'pbc' ? 'warn' : '')}${w === 'soon' ? pill('Opening soon', 'accent') : ''}${tracked.has(p.url) ? pill('Tracked', 'good') : ''}</div>
+      <h3>${esc(p.name)}</h3><p class="meta">${esc(p.funder)}</p><p><strong>${esc(p.amount)}</strong><br><span class="meta">${esc(dates)}</span></p>
+      <p>${esc(p.fit)}</p><p class="small"><strong>Needs first:</strong> ${esc(p.needs)}</p>
+      <div class="link-row"><a class="button secondary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Funder page ↗</a>${can.edit() && !tracked.has(p.url) ? `<a class="button" href="#grants/track-${p.key}">Track this</a>` : ''}</div>
+      <p class="small">Checked ${esc(niceDay(p.checked))}</p></article>`; };
+  view.innerHTML = `<h2 class="view-title">Grants and investment</h2>
+  <p class="lead">Pathways that fit 7 Mile, taken from the <a href="${esc(M.grantsLab)}" target="_blank" rel="noopener noreferrer">Stradbroke Grants Lab</a> and checked against each funder's page. Neither body exists yet, so each card says what has to be in place first. Track one to add it to the committee's register.</p>
+  <div id="alerts-panel" class="wb-panel accent-panel alerts-panel"><p class="small">Loading the weekly grants watch…</p></div>
+  <div class="chip-row" role="group" aria-label="Show pathways for">${[['all', 'All'], ['community', 'Community body'], ['commercial', 'Commercial company'], ['either', 'Either body'], ['pbc', 'Native title body']].map(([k, l]) => `<button type="button" class="chip" data-filter="${k}" ${grantFilter === k ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${l}</button>`).join('')}</div>
+  ${groups.map(([k, title]) => { const list = shown.filter(p => pathWindow(p, today) === k); return list.length ? `<h3 class="section-title">${title} <span class="count">${list.length}</span></h3><div class="cards">${list.map(card).join('')}</div>` : ''; }).join('')}
+  <h3 class="section-title" id="register-title">The committee's grant register</h3>
+  <p class="small">Your own list of grants to watch, apply for and report on. Status, dates and which body could apply live here.</p>
+  <div id="grant-register"></div>`;
+  view.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { grantFilter = b.dataset.filter; grants(arg); });
+  records(['grant'], arg, $('#grant-register'), r);
+  alertsPanel();
+}
+async function alertsPanel() {
+  const el = $('#alerts-panel'); if (!el) return;
+  const a = await api('/api/alerts/me').catch(() => null); if (!a) { el.hidden = true; return; }
+  el.innerHTML = `<div class="alerts-grid"><div><h3>Weekly grants watch</h3>
+      <p class="small">An email on Monday mornings when a grant window opens or closes soon, or a grant in the register has a date coming up. No email in weeks with nothing to report. Only you see your address.</p></div>
+    <form id="alerts-form"><label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" value="${esc(a.email)}" placeholder="name@example.com"></label>
+      <label class="check"><input type="checkbox" name="on" ${a.on ? 'checked' : ''}> Send me the weekly grants watch</label>
+      <div class="link-row"><button>Save</button>${can.wm() ? '<button type="button" class="secondary" id="alerts-preview">Preview this week</button><button type="button" class="secondary" id="alerts-test">Email me a test</button>' : ''}</div></form></div>
+  <div id="alerts-out" class="small"></div>`;
+  $('#alerts-form').onsubmit = async ev => { ev.preventDefault(); const f = new FormData(ev.target);
+    await save(() => api('/api/alerts/me', 'PUT', { email: f.get('email'), on: f.get('on') === 'on' }), f.get('on') === 'on' ? 'Weekly grants watch switched on.' : 'Saved. The weekly grants watch is off.'); };
+  if (!can.wm()) return;
+  $('#alerts-preview').onclick = async () => { const p = await api('/api/alerts/preview').catch(e => (say(e.message, true), null)); if (!p) return;
+    const d = p.digest, line = i => `<li>${esc(i.title)} · ${esc(i.when)}</li>`;
+    $('#alerts-out').innerHTML = `<p><strong>${d.count}</strong> item${d.count === 1 ? '' : 's'} this week · <strong>${p.recipients}</strong> ${p.recipients === 1 ? 'person has' : 'people have'} it switched on${p.lastSent ? ` · last sent ${esc(niceDay(p.lastSent))}` : ''}${p.ready ? '' : ' · email sending is not connected'}.</p>
+      ${d.count ? `<ul class="plain">${[...d.opening, ...d.closing, ...d.tracked].map(line).join('')}</ul>` : '<p>Nothing to report, so no email would go out this week.</p>'}`; };
+  $('#alerts-test').onclick = async () => { const r = await save(() => api('/api/alerts/test', 'POST'), 'Test email sent to your address.'); if (r) $('#alerts-out').textContent = `Test sent with ${r.items} item${r.items === 1 ? '' : 's'}. Check spam if it doesn't arrive.`; };
+}
+
+// ---------- Cheat sheets ----------
+const SHEETS = {
+  webmaster: { title: 'Webmaster', who: ['webmaster'], intro: 'You hold the system and any desk nobody has taken yet. You never hold the decisions.',
+    flowTitle: 'Bring someone into the workbench', flow: [
+      ['Reserve their account', 'People and invitations: choose a username and role for someone the 7 Mile group has named, then press Reserve.', '#people'],
+      ['Prepare their invitation', 'Press Prepare invitation. The link shows once and lasts 24 hours. Give it to them in person or by a message only they read.', '#people'],
+      ['They set a password', 'They open the link and choose a password of at least 10 characters. Their account turns active.', '#people'],
+      ['Hand over a desk', 'Committee room: open the desk, set Who holds this desk to Committee holding, add their name and a handover note.', '#committee'],
+      ['When someone steps back', 'Press Disable. They are signed out at once and the history stays.', '#people']],
+    jobs: [['Keep the grants watch going', 'Add your email, preview the week, send yourself a test.', '#grants'], ['Export once a month', 'Download everything and keep it somewhere safe.', '#export'],
+      ['Check who changed what', 'Audit history cannot be edited or deleted.', '#audit'], ['Draft notices', 'Notices desk. Nothing goes public without the cultural authority.', '#committee/notices'],
+      ['Keep desks moving', 'Overview shows the next task and the desks with work ready.', '#overview']],
+    notYours: ['Decisions belong to the committee.', 'Cultural approvals belong to the cultural authority. The Webmaster can never hold that role.', 'Member, share and ID registers, consents and bank details are never kept here.'] },
+  chair: { title: 'Chair and Deputy Chair', who: ['chair', 'deputy_chair'], intro: 'You steer the founding decisions and keep the two bodies on track.',
+    flowTitle: 'Steer a founding decision', flow: [
+      ['Pick the next task', 'Overview: Start here shows the next task that is ready.', '#overview'],
+      ['Put it on the agenda', 'Ask the Secretary to add it to the next meeting.', '#decisions'],
+      ['Record the decision', 'Decisions and meetings: New decision. Write what was decided in plain words and the meeting date.', '#decisions/new-decision'],
+      ['Mark it adopted', 'Set the status to Adopted once the meeting agrees.', '#decisions'],
+      ['Move the bodies forward', 'Two bodies: update the formation step with its evidence.', '#bodies']],
+    jobs: [['Entities and agreements desk', 'Rule book, constitution, shareholders agreement.', '#committee/entities'], ['Ask to share', 'On a record, ask the cultural authority to share it publicly.', '#decisions'],
+      ['Grants that need a decision', 'Look at Opening soon with the Treasurer.', '#grants'], ['Export', 'The Chair can download everything.', '#export']],
+    notYours: ['Cultural decisions rest with the cultural authority.', 'The Webmaster prepares accounts; the committee names the people.'] },
+  secretary: { title: 'Secretary', who: ['secretary'], intro: 'You keep the meetings, the minutes and the decision register.',
+    flowTitle: 'Run a committee meeting', flow: [
+      ['Set up the meeting', 'Decisions and meetings: New meeting, status Planned, with the date.', '#decisions/new-meeting'],
+      ['Write the agenda', 'Put the agenda in the Summary box. Add the next tasks from Overview.', '#overview'],
+      ['After the meeting', 'Add who was there, the minutes, and set status Held.', '#decisions'],
+      ['One record per decision', 'New decision for each thing agreed, with the meeting date.', '#decisions/new-decision'],
+      ['Approve the minutes', 'At the next meeting, set the last one to Minutes approved.', '#decisions']],
+    jobs: [['Meetings and decisions desk', 'Tasks for agendas, minutes and the register.', '#committee/meetings'], ['Ask to share', 'Public updates go to the cultural authority first.', '#decisions'],
+      ['Export', 'The Secretary can download everything.', '#export'], ['Audit history', 'Who changed what, and when.', '#audit']],
+    notYours: ['Membership and director consents are held privately off-system, not here.'] },
+  treasurer: { title: 'Treasurer', who: ['treasurer'], intro: 'You look after money, records and grants for both bodies, kept separate.',
+    flowTitle: 'Take a grant from idea to report', flow: [
+      ['Find a fit', 'Grants and investment: filter by body and read Needs first.', '#grants'],
+      ['Track it', 'Press Track this. It lands in the register as Watching with the dates filled in.', '#grants'],
+      ['Work the application', 'Move the status to Open, Applying, then Submitted. Note which body applies or the auspice.', '#grants'],
+      ['Close it off', 'Set Closed or Not for us, with a note on why.', '#grants'],
+      ['Report on spending', 'Add a task note on the Money desk for the report due afterwards.', '#committee/money']],
+    jobs: [['Weekly grants watch', 'Switch on the Monday email for yourself.', '#grants'], ['Money, records and policy desk', 'Separate accounts, bookkeeping, policies.', '#committee/money'],
+      ['Grants and investment desk', 'Tasks for the funding plan.', '#committee/grants']],
+    notYours: ['Bank details, account numbers and statements are never kept here.', 'Spending decisions are made by the committee.'] },
+  cultural_authority: { title: 'Cultural authority', who: ['cultural_authority'], intro: 'The claim holder, one of the main directors. Nothing leaves the committee without your approval.',
+    flowTitle: 'Decide a sharing request', flow: [
+      ['See what is waiting', 'The Cultural consent tile shows a number when a request is waiting.', '#consent'],
+      ['Read the record', 'Open it from the request to read exactly what would be shared.', '#consent'],
+      ['Approve or decline', 'Add a note if you want, then press Approve or Decline.', '#consent'],
+      ['Change your mind any time', 'On a shared record, press Take back to committee only.', '#decisions'],
+      ['Island feed', 'The island sharing switch is yours alone. It starts off.', '#consent']],
+    jobs: [['Cultural direction desk', 'Your tasks, records and handover notes.', '#committee/culture'], ['Cultural process step', 'Two bodies: how cultural decisions and permissions are made.', '#bodies']],
+    notYours: ['Restricted cultural knowledge stays off-system entirely.', 'Any edit to a shared record takes it back to committee only until you approve again.'] },
+  committee: { title: 'Committee member', who: ['committee', 'observer'], intro: 'You work a desk. Observers can read everything and change nothing.',
+    flowTitle: 'Work a task on your desk', flow: [
+      ['Open your desk', 'Committee room: choose your desk.', '#committee'],
+      ['Pick a task', 'Tasks are listed on the left. The first open one is selected.', '#committee'],
+      ['Start it', 'Set In progress and put your name as owner.', '#committee'],
+      ['Keep notes', 'Write what you did and where the evidence is kept.', '#committee'],
+      ['Finish it', 'Set For review, or Done once the evidence is noted.', '#committee']],
+    jobs: [['File a record', 'A decision or note against your desk.', '#decisions'], ['Weekly grants watch', 'Switch on the Monday email.', '#grants'], ['Audit history', 'See what changed.', '#audit']],
+    notYours: ['Sharing anything publicly needs the cultural authority.'] }
+};
+function sheets(arg) {
+  const mine = Object.keys(SHEETS).find(k => SHEETS[k].who.includes(me.role)) || 'committee';
+  const key = SHEETS[arg] ? arg : mine, sh = SHEETS[key];
+  view.innerHTML = `<h2 class="view-title">Cheat sheets</h2>
+  <div class="chip-row" role="group" aria-label="Choose a role">${Object.entries(SHEETS).map(([k, x]) => `<a class="chip" href="#sheets/${k}" ${k === key ? 'aria-current="true"' : ''}>${esc(x.title)}${k === mine ? ' (you)' : ''}</a>`).join('')}</div>
+  <article class="sheet"><div class="sheet-head"><div><p class="eyebrow">MY WORKBENCH · CHEAT SHEET</p><h3>${esc(sh.title)}</h3><p>${esc(sh.intro)} Tap a card to open the screen.</p></div><button type="button" class="secondary" id="print-sheet">Print or save as PDF</button></div>
+  <h4>${esc(sh.flowTitle)}</h4><ol class="sheet-cards">${sh.flow.map(([t, d, h], i) => `<li><a href="${h}"><span class="num">${i + 1}</span><span><strong>${esc(t)}</strong>${esc(d)}</span></a></li>`).join('')}</ol>
+  <h4>Common jobs</h4><ol class="sheet-cards letters">${sh.jobs.map(([t, d, h], i) => `<li><a href="${h}"><span class="num">${'ABCDEFGH'[i]}</span><span><strong>${esc(t)}</strong>${esc(d)}</span></a></li>`).join('')}</ol>
+  <div class="wb-panel accent-panel"><h4>Not yours, or never here</h4><ul class="plain">${sh.notYours.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <p class="small">7 Mile is a proposal. Records here are drafts until the group makes them decisions.</p></article>`;
+  $('#print-sheet').onclick = () => window.print();
 }
 
 // ---------- Committee room ----------
@@ -231,16 +359,23 @@ const FIELDS = {
   meeting: [['date', 'Date', 'date'], ['attendees', 'Who was there', 'area'], ['summary', 'Summary', 'area'], ['minutes', 'Minutes', 'big']],
   grant: [['funder', 'Funder', 'text'], ['amount', 'Amount', 'text'], ['opens', 'Opens', 'date'], ['closes', 'Closes', 'date'], ['link', 'Link (https)', 'url'], ['route', 'Which body could apply, or an auspice', 'area'], ['summary', 'Notes', 'area']]
 };
-async function records(kinds, selId) {
-  view.innerHTML = '<p class="small">Loading…</p>';
-  const r = await api('/api/records').catch(e => (say(e.message, true), null)); if (!r) return;
+async function records(kinds, selId, el = view, pre = null) {
+  if (!pre) el.innerHTML = '<p class="small">Loading…</p>';
+  const r = pre || await api('/api/records').catch(e => (say(e.message, true), null)); if (!r) return;
   const list = r.records.filter(x => kinds.includes(x.kind));
-  const sel = selId === 'new-decision' || selId === 'new-meeting' || selId === 'new-grant' ? { kind: selId.slice(4), new: true } : list.find(x => x.id === selId) || list[0];
+  const path = selId && selId.startsWith('track-') ? M.grantPaths.find(p => 'track-' + p.key === selId) : null;
+  const sel = path ? trackDraft(path) : selId === 'new-decision' || selId === 'new-meeting' || selId === 'new-grant' ? { kind: selId.slice(4), new: true } : list.find(x => x.id === selId) || list[0];
   const base = tab;
-  view.innerHTML = `<div class="desk-nav">${can.edit() ? kinds.map(k => `<a class="button secondary" href="#${base}/new-${k}">New ${k}</a>`).join(' ') : ''}</div>
+  el.innerHTML = `<div class="desk-nav">${can.edit() ? kinds.map(k => `<a class="button secondary" href="#${base}/new-${k}">New ${k}</a>`).join(' ') : ''}</div>
   <div class="split"><ul class="list">${list.length ? list.map(x => `<li><a href="#${base}/${x.id}" ${x.id === sel?.id ? 'aria-current="true"' : ''}><span>${esc(x.title)}<small>${esc(x.kind)} · ${esc(entityTitle(x.entity))}</small></span>${pill(x.status)}${x.share_scope !== 'committee' ? pill(x.share_scope, 'accent') : ''}</a></li>`).join('') : '<li class="empty">Nothing yet.</li>'}</ul>
   <div class="wb-panel">${sel ? recordForm(sel, r.statuses) : '<p>Choose a record, or start a new one.</p>'}</div></div>`;
   if (sel) bindRecordForm(sel, base);
+  if (selId && el !== view) el.scrollIntoView({ block: 'start' });
+}
+const BODY_LABEL = { community: 'Community body', commercial: 'Commercial company', either: 'Either body', pbc: 'Native title body only' };
+function trackDraft(p) {
+  return { kind: 'grant', new: true, title: p.name, entity: p.body === 'commercial' ? 'commercial' : p.body === 'community' ? 'community' : 'founding', desk: 'grants', status: 'Watching',
+    body: { funder: p.funder, amount: p.amount, opens: p.opens, closes: p.closes, link: p.url, route: `${BODY_LABEL[p.body]}. ${p.needs}`, summary: p.fit } };
 }
 function recordForm(x, statuses) {
   const b = x.body || {}, ro = can.edit() ? '' : 'disabled';
@@ -266,12 +401,12 @@ function bindRecordForm(x, base) {
     for (const [k, v] of fd) k.startsWith('b.') ? body[k.slice(2)] = v : top[k] = v;
     const r = x.new ? await save(() => api('/api/records', 'POST', { ...top, kind: x.kind, body }), 'Created.')
       : await save(() => api('/api/records/' + x.id, 'PUT', { ...top, body, version: x.version }), 'Saved.');
-    if (r) { if (r.sharingReset) say('Saved. Sharing was reset to committee only because the words changed.'); location.hash = base + '/' + (r.id || x.id); if (!x.new) records(base === 'grants' ? ['grant'] : ['decision', 'meeting'], x.id); } };
+    if (r) { if (r.sharingReset) say('Saved. Sharing was reset to committee only because the words changed.'); location.hash = base + '/' + (r.id || x.id); if (!x.new) (base === 'grants' ? grants(x.id) : records(['decision', 'meeting'], x.id)); } };
   const sf = $('#share-form');
   if (sf) sf.onsubmit = async ev => { ev.preventDefault();
     if (await save(() => api(`/api/records/${x.id}/share`, 'POST', Object.fromEntries(new FormData(sf))), 'Request sent to the cultural authority.')) await reload(); };
   const un = $('#unshare');
-  if (un) un.onclick = async () => { if (await save(() => api(`/api/records/${x.id}/unshare`, 'POST'), 'Back to committee only.')) records(base === 'grants' ? ['grant'] : ['decision', 'meeting'], x.id); };
+  if (un) un.onclick = async () => { if (await save(() => api(`/api/records/${x.id}/unshare`, 'POST'), 'Back to committee only.')) (base === 'grants' ? grants(x.id) : records(['decision', 'meeting'], x.id)); };
 }
 
 // ---------- Cultural consent ----------

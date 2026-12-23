@@ -78,8 +78,8 @@ input:disabled,select:disabled,textarea:disabled{background:var(--pale);color:va
 .wb-tabs button,.wb-tabs a{display:flex;align-items:center;justify-content:flex-start;min-height:48px;padding:.75rem .9rem;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:#24463a;font-weight:800;font-size:.9rem;line-height:1.3;text-align:left;text-decoration:none}
 .wb-tabs button:hover,.wb-tabs a:hover,.wb-tabs button:focus-visible{background:#ebf2e8;border-color:#8fb09b;color:#24463a}
 .wb-tabs button[aria-current]{background:var(--teal);border-color:var(--teal);color:#fff}
-.wb-tabs a.guide{background:#fdf4e1;border-color:#ecd9ac}
-.wb-tabs a.guide:hover{background:#faebc9;border-color:#d9a441}
+.wb-tabs .guide{background:#fdf4e1;border-color:#ecd9ac}
+.wb-tabs .guide:hover{background:#faebc9;border-color:#d9a441}
 .badge,.count{display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .35rem;margin-left:.4rem;border-radius:999px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:800;line-height:1}
 .wb-tabs button[aria-current] .badge{background:var(--amber);color:var(--deep)}
 
@@ -158,6 +158,34 @@ th{background:var(--pale);color:var(--green)}
 
 body.desk-focus .island-links,body.desk-focus .start-card,body.desk-focus .wb-intro{display:none!important}
 
+/* Grants */
+.chip-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:.45rem .9rem;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--teal);font-weight:700;font-size:.86rem;text-decoration:none}
+.chip:hover{background:#edf4ea;color:var(--teal)}
+.chip[aria-pressed="true"],.chip[aria-current]{background:var(--teal);border-color:var(--teal);color:#fff}
+.section-title .count{vertical-align:middle}
+.grant-card p{margin:.35rem 0}.grant-card .link-row{margin-top:.7rem}.grant-card .button{min-height:40px;font-size:.84rem}
+.alerts-panel{margin:1rem 0}
+.alerts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.alerts-grid h3{margin-top:0}
+label.check{display:flex;align-items:center;gap:.55rem;font-weight:600}label.check input{width:20px;height:20px;accent-color:var(--teal)}
+#alerts-out:not(:empty){margin-top:.8rem;padding-top:.6rem;border-top:1px dashed #ddc48d}
+
+/* Cheat sheets */
+.sheet{margin-top:.6rem}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.sheet-head h3{margin:.1rem 0 .3rem;font-size:1.6rem;color:var(--green)}.sheet-head p{margin:0;max-width:70ch}
+.sheet h4{margin:1.4rem 0 .6rem;font-size:1.1rem;color:var(--green)}
+.sheet-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.6rem}
+.sheet-cards a{display:flex;gap:.8rem;align-items:flex-start;height:100%;padding:.85rem 1rem;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-size:.9rem}
+.sheet-cards a:hover{border-color:var(--teal);background:#f6faf4}
+.sheet-cards strong{display:block;color:var(--green);margin-bottom:.15rem}
+.num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--teal);color:#fff;font-weight:800}
+.letters .num{background:var(--amber);color:var(--deep)}
+.sheet .accent-panel{margin-top:1.2rem}.sheet .accent-panel h4{margin-top:0}
+@media print{.proposal-strip,.site-header,.crumbs,.wb-heading,.wb-status,.wb-menu,.island-links,.site-footer,.chip-row,#print-sheet,.view-title{display:none!important}
+ body{background:#fff}.wb-app{padding:0}.wb-section{border:0;padding:0}.sheet-cards a{break-inside:avoid}}
+
 /* Footer */
 .site-footer{margin-top:2rem;padding:2.4rem max(1.2rem,calc((100vw - 1360px)/2)) 3rem;background:var(--green);color:#dde6da;font-size:.88rem}
 .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem}
@@ -167,7 +195,7 @@ body.desk-focus .island-links,body.desk-focus .start-card,body.desk-focus .wb-in
 .footer-top div>a:not(.brand):hover{color:var(--amber)}
 
 @media(max-width:1000px){.island-links-items{grid-template-columns:repeat(2,minmax(0,1fr))}.site-nav{gap:.9rem}.site-nav a{font-size:.82rem}}
-@media(max-width:900px){.wb-tabs,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-head,.split,.pair{grid-template-columns:1fr}.list{max-height:none}}
+@media(max-width:900px){.alerts-grid{grid-template-columns:1fr}.wb-tabs,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-head,.split,.pair{grid-template-columns:1fr}.list{max-height:none}}
 @media(max-width:700px){
  .proposal-strip{display:block;font-size:.74rem}.proposal-strip span{display:block}
  .site-header{min-height:0;padding:.7rem .9rem;gap:.6rem}

@@ -52,7 +52,7 @@ async function rateLimit(req, db, subject, limit = 8) {
 }
 
 const safeAccount = r => ({ id: r.id, username: r.username, displayName: r.display_name, role: r.role, state: r.state,
-  createdAt: r.created_utc, activatedAt: r.activated_utc, lastLoginAt: r.last_login_utc,
+  createdAt: r.created_utc, activatedAt: r.activated_utc, lastLoginAt: r.last_login_utc, alertsOn: !!r.alerts_on,
   inviteExpiresAt: r.invite_expires ? new Date(r.invite_expires * 1000).toISOString() : null });
 
 export async function authRoutes(req, env, path, me) {

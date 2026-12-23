@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createSqliteD1 } from './helpers/sqlite-d1.mjs';
 import worker from '../worker/index.mjs';
+import { runWeekly, brisbaneDay } from '../worker/alerts.mjs';
 
 function makeEnv() {
   const raw = new DatabaseSync(':memory:');
-  raw.exec(readFileSync(new URL('../migrations/0001_workbench.sql', import.meta.url), 'utf8'));
+  const dir = new URL('../migrations/', import.meta.url);
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) raw.exec(readFileSync(new URL(f, dir), 'utf8'));
   return { raw, env: { DB: createSqliteD1(raw), AUTH_PEPPER: 'p'.repeat(40), BOOTSTRAP_KEY: 'k'.repeat(40),
     ASSETS: { fetch: () => new Response('asset', { headers: { 'content-type': 'text/html' } }) } } };
 }
@@ -181,4 +183,54 @@ test('first-use setup link goes only to the owner and works once', async () => {
   assert.equal((await c.login('webmaster', 'correct horse')).status, 200);
   const ex = await c.call('GET', '/api/export');
   assert.ok(!JSON.stringify(ex.body).includes(token) && !ex.body.settings.some(s => s.key === 'setup_link'));
+});
+
+test('grant pathways come with the model', async () => {
+  const { wm } = await setup();
+  const m = await wm.call('GET', '/api/model');
+  assert.ok(m.body.grantPaths.length >= 10);
+  assert.ok(m.body.grantPaths.every(p => p.url.startsWith('https://') && /^\d{4}-\d{2}-\d{2}$/.test(p.checked)));
+});
+
+test('weekly grants watch: opt in, preview, test, cron and unsubscribe', async () => {
+  const { env, raw, wm, invite } = await setup();
+  const mail = [];
+  Object.assign(env, { MAIL_FROM: 'alerts@example.org', PUBLIC_ORIGIN: 'https://wb.test', MAILER: { send: async m => { mail.push(m); return { messageId: 'x' }; } } });
+  const { c } = await invite('treas', 'treasurer');
+  assert.equal((await c.call('PUT', '/api/alerts/me', { email: 'not an email', on: true })).status, 400);
+  assert.equal((await c.call('PUT', '/api/alerts/me', { email: '', on: true })).status, 400);
+  assert.equal((await c.call('PUT', '/api/alerts/me', { email: 'Treas@Example.org', on: true })).status, 200);
+  assert.deepEqual((await c.call('GET', '/api/alerts/me')).body, { email: 'treas@example.org', on: true, ready: true });
+  // Only the Webmaster previews and tests; the Webmaster never sees addresses.
+  assert.equal((await c.call('GET', '/api/alerts/preview')).status, 403);
+  const accts = await wm.call('GET', '/api/accounts');
+  assert.ok(!JSON.stringify(accts.body).includes('treas@example.org'));
+  assert.equal(accts.body.accounts.find(a => a.username === 'treas').alertsOn, true);
+  // A tracked grant closing soon makes the digest non-empty.
+  const closes = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  assert.equal((await c.call('POST', '/api/records', { kind: 'grant', title: 'Local fund', entity: 'community', desk: 'grants', status: 'Watching', body: { closes, funder: 'Council' } })).status, 201);
+  const pv = await wm.call('GET', '/api/alerts/preview');
+  assert.equal(pv.status, 200); assert.ok(pv.body.digest.tracked.some(t => t.title === 'Local fund')); assert.equal(pv.body.recipients, 1);
+  assert.equal((await wm.call('POST', '/api/alerts/test')).status, 400);
+  await wm.call('PUT', '/api/alerts/me', { email: 'wm@example.org', on: false });
+  assert.equal((await wm.call('POST', '/api/alerts/test')).status, 200);
+  assert.equal(mail.at(-1).to, 'wm@example.org');
+  // Cron: sends to opted-in people only, once a day.
+  mail.length = 0;
+  const r = await runWeekly(env);
+  assert.equal(r.sent, 1); assert.equal(mail.length, 1); assert.equal(mail[0].to, 'treas@example.org');
+  assert.match(mail[0].text, /Local fund/); assert.match(mail[0].headers['List-Unsubscribe'], /unsubscribe\?t=/);
+  assert.equal((await runWeekly(env)).skipped, 'already_sent');
+  assert.equal(raw.prepare("SELECT value FROM settings WHERE key='digest_last'").get().value, brisbaneDay());
+  // Unsubscribe: GET only confirms, POST switches off.
+  const link = mail[0].headers['List-Unsubscribe'].slice(1, -1).replace('https://wb.test', '');
+  const get = await worker.fetch(new Request('https://wb.test' + link), env);
+  assert.equal(get.status, 200); assert.match(await get.text(), /Stop these emails/);
+  assert.equal(raw.prepare("SELECT alerts_on FROM accounts WHERE username='treas'").get().alerts_on, 1);
+  const post = await worker.fetch(new Request('https://wb.test' + link, { method: 'POST' }), env);
+  assert.match(await post.text(), /any more/);
+  assert.equal(raw.prepare("SELECT alerts_on FROM accounts WHERE username='treas'").get().alerts_on, 0);
+  // Nothing to send when nobody has it on.
+  raw.exec("DELETE FROM settings WHERE key='digest_last'"); mail.length = 0;
+  assert.equal((await runWeekly(env)).sent, 0); assert.equal(mail.length, 0);
 });

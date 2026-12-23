@@ -12,8 +12,12 @@
   },
   "preview_urls": false,
   // Owner email: the destination is fixed here, so the Worker can only ever email this verified address.
-  "send_email": [{ "name": "OWNER_EMAIL", "destination_address": "sbt4183@gmail.com" }],
-  "vars": { "MAIL_FROM": "alerts@sandysportsclub.com", "OWNER_ADDRESS": "sbt4183@gmail.com" },
+  // MAILER: the weekly grants watch, sent only to people who switched it on (Workers Paid plan, onboarded sending domain).
+  "send_email": [{ "name": "OWNER_EMAIL", "destination_address": "sbt4183@gmail.com" }, { "name": "MAILER" }],
+  // To send from another domain, onboard it for Email Sending in Cloudflare and change MAIL_FROM.
+  "vars": { "MAIL_FROM": "alerts@sandysportsclub.com", "OWNER_ADDRESS": "sbt4183@gmail.com", "PUBLIC_ORIGIN": "https://seven-mile-workbench.auraofintelligence.workers.dev" },
+  // Weekly grants watch: Sundays 21:13 UTC, which is Monday 7:13am in Brisbane.
+  "triggers": { "crons": ["13 21 * * SUN"] },
   "d1_databases": [
     {
       "binding": "DB",

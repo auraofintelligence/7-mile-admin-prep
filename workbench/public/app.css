@@ -164,6 +164,7 @@ body.desk-focus .island-links,body.desk-focus .start-card,body.desk-focus .wb-in
 .chip:hover{background:#edf4ea;color:var(--teal)}
 .chip[aria-pressed="true"],.chip[aria-current]{background:var(--teal);border-color:var(--teal);color:#fff}
 .section-title .count{vertical-align:middle}
+.group-by{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.2rem 0 0}.group-by .chip{min-height:36px;font-size:.8rem}
 .grant-card p{margin:.35rem 0}.grant-card .link-row{margin-top:.7rem}.grant-card .button{min-height:40px;font-size:.84rem}
 .alerts-panel{margin:1rem 0}
 .alerts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}

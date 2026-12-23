@@ -148,7 +148,7 @@ function overview() {
 }
 
 // ---------- Grants and investment ----------
-let grantFilter = 'all';
+let grantFilter = 'all', fundFilter = 'all', grantGroup = 'cofund';
 const bneToday = () => new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
 const niceDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 function pathWindow(p, today) {
@@ -160,24 +160,29 @@ function pathWindow(p, today) {
 async function grants(arg) {
   const r = await api('/api/records').catch(e => (say(e.message, true), null)); if (!r) return;
   const today = bneToday(), tracked = new Set(r.records.filter(x => x.kind === 'grant').map(x => x.body?.link).filter(Boolean));
-  const shown = M.grantPaths.filter(p => grantFilter === 'all' || p.body === grantFilter);
-  const groups = [['open', 'Open or rolling now'], ['soon', 'Opening soon'], ['later', 'Not scheduled yet']];
+  const shown = M.grantPaths.filter(p => (grantFilter === 'all' || p.body === grantFilter) && (fundFilter === 'all' || p.cofund === fundFilter));
+  const groups = grantGroup === 'cofund' ? Object.entries(M.cofund) : [['open', 'Open or rolling now'], ['soon', 'Opening soon'], ['later', 'Not scheduled yet']];
+  const groupOf = p => grantGroup === 'cofund' ? p.cofund : pathWindow(p, today);
   const card = p => { const w = pathWindow(p, today);
     const dates = p.opens && p.opens > today ? `Opens ${niceDay(p.opens)}${p.closes ? ` · closes ${niceDay(p.closes)}` : ''}` : p.closes ? `${p.rolling ? 'Rolling until' : 'Closes'} ${niceDay(p.closes)}` : p.rolling ? 'Rolling, no closing date' : 'Dates not published';
-    return `<article class="card grant-card"><div class="card-head">${pill(BODY_LABEL[p.body], p.body === 'pbc' ? 'warn' : '')}${w === 'soon' ? pill('Opening soon', 'accent') : ''}${tracked.has(p.url) ? pill('Tracked', 'good') : ''}</div>
+    return `<article class="card grant-card"><div class="card-head">${pill(BODY_LABEL[p.body], p.body === 'pbc' ? 'warn' : '')}${pill(M.cofund[p.cofund], p.cofund === 'none' ? 'good' : p.cofund === 'required' ? 'accent' : '')}${w === 'soon' ? pill('Opening soon', 'accent') : ''}${tracked.has(p.url) ? pill('Tracked', 'good') : ''}</div>
       <h3>${esc(p.name)}</h3><p class="meta">${esc(p.funder)}</p><p><strong>${esc(p.amount)}</strong><br><span class="meta">${esc(dates)}</span></p>
-      <p>${esc(p.fit)}</p><p class="small"><strong>Needs first:</strong> ${esc(p.needs)}</p>
+      <p>${esc(p.fit)}</p><p class="small"><strong>Needs first:</strong> ${esc(p.needs)}</p><p class="small"><strong>Matched funding:</strong> ${esc(p.cofundNote)}</p>
       <div class="link-row"><a class="button secondary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Funder page ↗</a>${can.edit() && !tracked.has(p.url) ? `<a class="button" href="#grants/track-${p.key}">Track this</a>` : ''}</div>
       <p class="small">Checked ${esc(niceDay(p.checked))}</p></article>`; };
   view.innerHTML = `<h2 class="view-title">Grants and investment</h2>
   <p class="lead">Pathways that fit 7 Mile, taken from the <a href="${esc(M.grantsLab)}" target="_blank" rel="noopener noreferrer">Stradbroke Grants Lab</a> and checked against each funder's page. Neither body exists yet, so each card says what has to be in place first. Track one to add it to the committee's register.</p>
   <div id="alerts-panel" class="wb-panel accent-panel alerts-panel"><p class="small">Loading the weekly grants watch…</p></div>
-  <div class="chip-row" role="group" aria-label="Show pathways for">${[['all', 'All'], ['community', 'Community body'], ['commercial', 'Commercial company'], ['either', 'Either body'], ['pbc', 'Native title body']].map(([k, l]) => `<button type="button" class="chip" data-filter="${k}" ${grantFilter === k ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${l}</button>`).join('')}</div>
-  ${groups.map(([k, title]) => { const list = shown.filter(p => pathWindow(p, today) === k); return list.length ? `<h3 class="section-title">${title} <span class="count">${list.length}</span></h3><div class="cards">${list.map(card).join('')}</div>` : ''; }).join('')}
+  <div class="chip-row" role="group" aria-label="Which body could apply">${[['all', 'All'], ['community', 'Community body'], ['commercial', 'Commercial company'], ['either', 'Either body'], ['pbc', 'Native title body']].map(([k, l]) => `<button type="button" class="chip" data-filter="${k}" ${grantFilter === k ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${l}</button>`).join('')}</div>
+  <div class="chip-row" role="group" aria-label="Matched funding">${[['all', 'Any funding type'], ...Object.entries(M.cofund)].map(([k, l]) => `<button type="button" class="chip" data-fund="${k}" aria-pressed="${fundFilter === k}">${esc(l)}</button>`).join('')}</div>
+  <p class="group-by small">Group by <button type="button" class="chip" data-group="cofund" aria-pressed="${grantGroup === 'cofund'}">Matched funding</button> <button type="button" class="chip" data-group="timing" aria-pressed="${grantGroup === 'timing'}">Timing</button></p>
+  ${groups.map(([k, title]) => { const list = shown.filter(p => groupOf(p) === k); return list.length ? `<h3 class="section-title">${title} <span class="count">${list.length}</span></h3><div class="cards">${list.map(card).join('')}</div>` : ''; }).join('')}
   <h3 class="section-title" id="register-title">The committee's grant register</h3>
   <p class="small">Your own list of grants to watch, apply for and report on. Status, dates and which body could apply live here.</p>
   <div id="grant-register"></div>`;
   view.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { grantFilter = b.dataset.filter; grants(arg); });
+  view.querySelectorAll('[data-fund]').forEach(b => b.onclick = () => { fundFilter = b.dataset.fund; grants(arg); });
+  view.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { grantGroup = b.dataset.group; grants(arg); });
   records(['grant'], arg, $('#grant-register'), r);
   alertsPanel();
 }

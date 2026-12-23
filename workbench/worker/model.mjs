@@ -1,4 +1,4 @@
-import { GRANT_PATHS, GRANTS_LAB } from './grant-paths.mjs';
+import { GRANT_PATHS, GRANTS_LAB, COFUND } from './grant-paths.mjs';
 // The 7 Mile working model: stages, desks, the two planned entities and roles.
 // Task and document definitions come from plan-data.mjs (generated from plan.json).
 import PLAN from './plan-data.mjs';
@@ -98,6 +98,6 @@ export const taskById = id => TASKS.find(t => t.id === id);
 
 export function publicModel() {
   return { entities: ENTITIES, stages: STAGES.map(({ n, title }) => ({ n, title })), desks: DESKS, deskStatus: DESK_STATUS,
-    grantPaths: GRANT_PATHS, grantsLab: GRANTS_LAB, taskStatus: TASK_STATUS, formationStatus: FORMATION_STATUS, formation: FORMATION, roles: ROLES, recordKinds: RECORD_KINDS,
+    grantPaths: GRANT_PATHS, grantsLab: GRANTS_LAB, cofund: COFUND, taskStatus: TASK_STATUS, formationStatus: FORMATION_STATUS, formation: FORMATION, roles: ROLES, recordKinds: RECORD_KINDS,
     tasks: TASKS, docs: DOCS, planVersion: PLAN.version, planUpdated: PLAN.updated };
 }

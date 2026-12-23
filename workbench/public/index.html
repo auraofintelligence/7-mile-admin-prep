@@ -5,25 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#163d32">
-<title>7 Mile Workbench</title>
+<title>My Workbench | 7 Mile</title>
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="/app.css">
-<script type="module" src="/app.js"></script>
+<link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css?v=20261224">
+<script type="module" src="/app.js?v=20261224"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="proposal-strip"><strong>PROPOSAL STAGE</strong><span>7 Mile is not yet formed. Nothing here is a legal decision until the group makes it one.</span></div>
 <header class="site-header">
-  <a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40"><span><strong>7 Mile Workbench</strong><small>Founding committee</small></span></a>
-  <nav class="site-links" aria-label="Related">
-    <a href="https://auraofintelligence.github.io/7-mile-admin-prep/" target="_blank" rel="noopener noreferrer">Public plan ↗</a>
-    <a href="https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html" target="_blank" rel="noopener noreferrer">7 Mile concept ↗</a>
+  <a class="brand" href="/"><img src="/favicon.png" alt="" width="46" height="46"><span>7 MILE<small>MINJERRIBAH · FOUNDING COMMITTEE</small></span></a>
+  <nav class="site-nav" aria-label="Related pages">
+    <a href="https://auraofintelligence.github.io/7-mile-admin-prep/" target="_blank" rel="noopener noreferrer">Public plan</a>
+    <a href="https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html" target="_blank" rel="noopener noreferrer">7 Mile concept</a>
+    <a class="header-cta" href="/" aria-current="page">Workbench</a>
   </nav>
 </header>
+
 <main id="main" class="wb-app">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://auraofintelligence.github.io/7-mile-admin-prep/" target="_blank" rel="noopener noreferrer">Public plan</a><span aria-hidden="true">/</span><strong>Workbench</strong></nav>
   <header class="wb-heading">
     <p class="eyebrow">7 MILE · FOUNDING COMMITTEE WORKSPACE</p>
     <h1>My Workbench</h1>
-    <div class="wb-toolbar"><strong id="wb-user">Checking session…</strong><button type="button" id="wb-logout" class="secondary" hidden>Sign out</button></div>
+    <div class="start-card" id="start-card" hidden></div>
+    <p class="wb-intro">Keep the founding work for the community body and the commercial company together, desk by desk. 7 Mile is still a proposal; use your role's tools to prepare it at the group's own pace.</p>
+    <div class="wb-toolbar"><strong id="wb-user">Checking session…</strong><button type="button" id="wb-logout" hidden>Sign out</button></div>
   </header>
   <div class="wb-status" role="status" id="wb-status" aria-live="polite">Connecting…</div>
 
@@ -72,13 +80,32 @@
         <button type="button" data-tab="audit">Audit history</button>
         <button type="button" data-tab="people" data-role="webmaster" hidden>People and invitations</button>
         <button type="button" data-tab="export" data-export hidden>Export</button>
+        <a class="guide" href="https://auraofintelligence.github.io/7-mile-admin-prep/webmaster.html" target="_blank" rel="noopener noreferrer">Webmaster profile</a>
+        <a class="guide" href="https://auraofintelligence.github.io/7-mile-admin-prep/committee.html" target="_blank" rel="noopener noreferrer">Committee guide</a>
+        <a class="guide" href="https://auraofintelligence.github.io/7-mile-admin-prep/documents.html" target="_blank" rel="noopener noreferrer">Document briefs</a>
       </nav>
     </details>
-    <div id="wb-view"></div>
+    <aside class="island-links" aria-label="Connected island projects">
+      <strong>Connected island projects</strong>
+      <div class="island-links-items">
+        <a href="https://readysetco-op.com/" target="_blank" rel="noopener noreferrer"><img src="/icons/ready-set-co-op.png" width="44" height="44" alt=""><span>Ready S.E.T. Co-op<small>Employment, training and compliance</small></span></a>
+        <a href="https://straddie-noticeboard-cloudflare.auraofintelligence.workers.dev/" target="_blank" rel="noopener noreferrer"><img src="/icons/straddie-noticeboards.png" width="44" height="44" alt=""><span>Straddie Noticeboards<small>Community notices and public displays</small></span></a>
+        <a href="https://auraofintelligence.github.io/multi-site-Minjerribah-network/" target="_blank" rel="noopener noreferrer"><img src="/icons/minjerribah-network.png" width="44" height="44" alt=""><span>Minjerribah network<small>The island sites, side by side</small></span></a>
+        <a href="https://auraofintelligence.github.io/strange-but-true/index.html" target="_blank" rel="noopener noreferrer"><img src="/icons/strange-but-true.png" width="44" height="44" alt=""><span>Strange But True<small>Local tech, arts and ideas</small></span></a>
+      </div>
+      <p>Related public projects and proposals, not automatic integrations or publishing permissions.</p>
+    </aside>
+    <section class="wb-section" id="wb-view"></section>
   </div>
 </main>
-<footer class="wb-footer">
-  <p>Proposal stage. Prepared by Strange But True as Webmaster. Cultural decisions rest with the claim holder as cultural authority. Member, share and ID registers are never kept here.</p>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div><a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40"><span>7 MILE<small>MINJERRIBAH · FOUNDING COMMITTEE</small></span></a>
+      <p>Proposal stage. Prepared by Strange But True as Webmaster. Cultural decisions rest with the claim holder as cultural authority. Member, share and ID registers are never kept here.</p></div>
+    <div><h2>Workbench</h2><a href="#overview">Overview</a><a href="#committee">Committee room</a><a href="#consent">Cultural consent</a><a href="#audit">Audit history</a></div>
+    <div><h2>Public pages</h2><a href="https://auraofintelligence.github.io/7-mile-admin-prep/" target="_blank" rel="noopener noreferrer">Public plan</a><a href="https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html" target="_blank" rel="noopener noreferrer">7 Mile concept</a><a href="https://github.com/auraofintelligence/7-mile-admin-prep" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+  </div>
 </footer>
 </body>
 </html>

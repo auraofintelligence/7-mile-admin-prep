@@ -12,7 +12,7 @@ const file = process.env.DB_FILE || join(root, '.dev.sqlite');
 const fresh = !existsSync(file);
 const raw = new DatabaseSync(file);
 if (fresh) raw.exec(readFileSync(join(root, 'migrations/0001_workbench.sql'), 'utf8'));
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 const ASSETS = { fetch(req) {
   const p = normalize(decodeURIComponent(new URL(req.url).pathname)).replace(/^\/+/, '') || 'index.html';
   let f = join(root, 'public', p);

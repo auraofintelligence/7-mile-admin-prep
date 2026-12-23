@@ -11,11 +11,13 @@
     "run_worker_first": ["/api/*"]
   },
   "preview_urls": false,
+  // Main address. The workers.dev address stays on as a fallback.
+  "routes": [{ "pattern": "workbench.7mile.xyz", "custom_domain": true }],
   // Owner email: the destination is fixed here, so the Worker can only ever email this verified address.
   // MAILER: the weekly grants watch, sent only to people who switched it on (Workers Paid plan, onboarded sending domain).
   "send_email": [{ "name": "OWNER_EMAIL", "destination_address": "sbt4183@gmail.com" }, { "name": "MAILER" }],
   // To send from another domain, onboard it for Email Sending in Cloudflare and change MAIL_FROM.
-  "vars": { "MAIL_FROM": "alerts@sandysportsclub.com", "OWNER_ADDRESS": "sbt4183@gmail.com", "PUBLIC_ORIGIN": "https://seven-mile-workbench.auraofintelligence.workers.dev" },
+  "vars": { "MAIL_FROM": "alerts@7mile.xyz", "OWNER_ADDRESS": "sbt4183@gmail.com", "PUBLIC_ORIGIN": "https://workbench.7mile.xyz" },
   // Weekly grants watch: Sundays 21:13 UTC, which is Monday 7:13am in Brisbane.
   "triggers": { "crons": ["13 21 * * SUN"] },
   "d1_databases": [

@@ -2,7 +2,7 @@
 const P=window.PLAN;
 const pages=[['index.html','Overview'],['plan.html','Original plan'],['tasks.html','Tasks'],['checklists.html','Checklists'],['documents.html','Documents'],['committee.html','Committee'],['webmaster.html','Webmaster'],['references.html','References'],['agencies.html','Agencies'],['decisions.html','Records'],['sitemap.html','Site tree']];
 const CONCEPT='https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html';
-const COOP='https://readysetco-op.com/';const PORTAL='https://readysetco-op.com/portal.html';const SNN='https://snn.readysetco-op.com/';const SNN_STUDIO='https://snn.readysetco-op.com/studio.html';const SANDY='https://sandysportsclub.com/how-it-works.html';const REPO='https://github.com/auraofintelligence/7-mile-admin-prep';const WORKBENCH='https://seven-mile-workbench.auraofintelligence.workers.dev/';
+const COOP='https://readysetco-op.com/';const PORTAL='https://readysetco-op.com/portal.html';const SNN='https://snn.readysetco-op.com/';const SNN_STUDIO='https://snn.readysetco-op.com/studio.html';const SANDY='https://sandysportsclub.com/how-it-works.html';const REPO='https://github.com/auraofintelligence/7-mile-admin-prep';const WORKBENCH='https://workbench.7mile.xyz/';
 const STAGES=[
  {n:1,title:'Agree the purpose',text:'Purposes, the cultural decision process and what is approved for public release.',streams:['Foundations']},
  {n:2,title:'Learn the land',text:'Tenure and claim records, survey, clean-up, zoning and approvals screening.',streams:['Land & approvals','Site planning','Site preparation']},

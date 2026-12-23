@@ -16,7 +16,7 @@ Main navigation: Overview · Tasks · Documents · Committee · Webmaster · Ref
 ## Handover path
 
 1. The 7 Mile group names who takes each desk, when it is ready. No deadline.
-2. The Webmaster reserves an account for each person in the private [7 Mile Workbench](https://seven-mile-workbench.auraofintelligence.workers.dev/) (`workbench/`) and hands over a one-time invitation.
+2. The Webmaster reserves an account for each person in the private [7 Mile Workbench](https://workbench.7mile.xyz/) (`workbench/`) and hands over a one-time invitation.
 3. Desks move across with their tasks, records and notes.
 4. The claim holder, as cultural authority and a director, approves anything that leaves the committee and can revoke it at any time.
 5. When a body registers, the workbench and its data move to that entity's own Cloudflare account. Ready S.E.T. Co-op and the Straddie Noticeboard Network are optional connections, never where 7 Mile's records live.

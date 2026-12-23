@@ -70,7 +70,7 @@ export async function runWeekly(env, { force = false } = {}) {
   const last = (await env.DB.prepare("SELECT value FROM settings WHERE key='digest_last'").first())?.value;
   if (!force && last === d.today) return { sent: 0, skipped: 'already_sent' };
   if (!d.count) return { sent: 0, skipped: 'nothing_to_report' };
-  const origin = env.PUBLIC_ORIGIN || 'https://seven-mile-workbench.auraofintelligence.workers.dev';
+  const origin = env.PUBLIC_ORIGIN || 'https://workbench.7mile.xyz';
   const people = await env.DB.prepare("SELECT id,alert_email FROM accounts WHERE state='active' AND alerts_on=1 AND alert_email IS NOT NULL").all();
   let sent = 0, failed = 0;
   for (const p of people.results) { try { await sendTo(env, origin, p, d); sent++; } catch (e) { failed++; console.error('digest', e?.code || e?.message); } }

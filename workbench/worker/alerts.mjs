@@ -1,7 +1,7 @@
 // Weekly grants watch. People opt in with their own email address; a weekly cron sends a short digest
 // of grant windows opening or closing soon, plus grants the committee is tracking in its register.
 import { fail, json, payload, field, requireRole, now, auditStatement } from './shared.mjs';
-import { GRANT_PATHS, GRANTS_LAB, pathWindow } from './grant-paths.mjs';
+import { GRANT_PATHS, GRANTS_LAB, COFUND, pathWindow } from './grant-paths.mjs';
 import { ROLES } from './model.mjs';
 
 const ROLE_KEYS = ROLES.map(r => r.key);
@@ -22,9 +22,9 @@ export const alertsReady = env => typeof env.MAILER?.send === 'function' && !!en
 export async function buildDigest(env, today = brisbaneDay()) {
   const soon = addDays(today, OPEN_SOON_DAYS), closing = addDays(today, CLOSING_DAYS);
   const opening = GRANT_PATHS.filter(p => p.opens && p.opens >= today && p.opens <= soon)
-    .map(p => ({ title: p.name, funder: p.funder, amount: p.amount, body: BODY[p.body], url: p.url, when: `Opens ${nice(p.opens)}${p.closes ? `, closes ${nice(p.closes)}` : ''}` }));
+    .map(p => ({ title: p.name, funder: p.funder, amount: p.amount, body: `${BODY[p.body]} · ${COFUND[p.cofund]}`, url: p.url, when: `Opens ${nice(p.opens)}${p.closes ? `, closes ${nice(p.closes)}` : ''}` }));
   const closingSoon = GRANT_PATHS.filter(p => p.closes && p.closes >= today && p.closes <= closing && pathWindow(p, today) === 'open')
-    .map(p => ({ title: p.name, funder: p.funder, amount: p.amount, body: BODY[p.body], url: p.url, when: `Closes ${nice(p.closes)}` }));
+    .map(p => ({ title: p.name, funder: p.funder, amount: p.amount, body: `${BODY[p.body]} · ${COFUND[p.cofund]}`, url: p.url, when: `Closes ${nice(p.closes)}` }));
   const rows = await env.DB.prepare("SELECT title,body,status FROM records WHERE kind='grant' AND status IN ('Watching','Open','Applying')").all();
   const tracked = rows.results.map(r => ({ ...r, b: (() => { try { return JSON.parse(r.body || '{}'); } catch { return {}; } })() }))
     .filter(r => (r.b.closes && r.b.closes >= today && r.b.closes <= addDays(today, 28)) || (r.b.opens && r.b.opens >= today && r.b.opens <= soon))

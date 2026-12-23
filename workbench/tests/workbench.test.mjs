@@ -190,6 +190,7 @@ test('grant pathways come with the model', async () => {
   const m = await wm.call('GET', '/api/model');
   assert.ok(m.body.grantPaths.length >= 10);
   assert.ok(m.body.grantPaths.every(p => p.url.startsWith('https://') && /^\d{4}-\d{2}-\d{2}$/.test(p.checked)));
+  assert.ok(m.body.grantPaths.every(p => m.body.cofund[p.cofund] && p.cofundNote));
 });
 
 test('weekly grants watch: opt in, preview, test, cron and unsubscribe', async () => {

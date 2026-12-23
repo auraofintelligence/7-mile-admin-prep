@@ -1,5 +1,6 @@
 /* 7 Mile palette, Sandy committee-room layout habits. */
 :root{--ink:#172b26;--green:#163d32;--green2:#255a46;--sand:#f5f1e8;--amber:#e6ba67;--ochre:#c78628;--muted:#62716a;--line:#d8dfd5;--white:#fffef9;--warn:#a2462b}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
 a{color:#245847;text-underline-offset:.2em}a:hover{color:#986326}

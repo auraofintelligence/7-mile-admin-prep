@@ -1090,259 +1090,1951 @@ export default {
    "id": "D01",
    "title": "Founding brief and entity decision record",
    "group": "Foundations",
-   "purpose": "Record the two-entity arrangement and the decisions still open."
+   "purpose": "Record the two-entity arrangement and the decisions still open.",
+   "inputs": [
+    "Founding participants",
+    "proposed activities",
+    "legal-name preferences",
+    "community purposes",
+    "proposed ownership and votes",
+    "Permanent residents medium-term residencies and short stays from the original site"
+   ],
+   "sections": [
+    "Scope and purposes",
+    "ORIC not-for-profit and Pty Ltd working option",
+    "direct ownership versus not-for-profit subsidiary alternatives",
+    "decision table",
+    "delegated drafting roles",
+    "unresolved choices",
+    "Noonuccal-led living community and retained space for culture food growing and making"
+   ],
+   "checks": [
+    "Confirm Indigenous control in each vehicle",
+    "separate member control from share ownership",
+    "record cultural decision interface",
+    "do not assume land access"
+   ],
+   "sources": [
+    "oric",
+    "asic",
+    "acnc",
+    "seven-mile"
+   ],
+   "depends": [],
+   "owner": "Founding group"
   },
   {
    "id": "D02",
    "title": "Cultural governance and authority protocol",
    "group": "Foundations",
-   "purpose": "Define who directs cultural activities and how permission is requested and recorded."
+   "purpose": "Define who directs cultural activities and how permission is requested and recorded.",
+   "inputs": [
+    "Relevant cultural decision holders",
+    "approved public names and terminology",
+    "proposed experiences",
+    "restricted knowledge boundaries"
+   ],
+   "sections": [
+    "Cultural decision process",
+    "corporate board interface",
+    "permissions and withdrawal",
+    "dispute and referral process",
+    "visitor conduct",
+    "cultural reviewer register"
+   ],
+   "checks": [
+    "No invented authority or permission",
+    "cultural knowledge is not assigned to a company by default",
+    "publication and AI permissions are specific"
+   ],
+   "sources": [
+    "heritage",
+    "heritage-search",
+    "seven-mile"
+   ],
+   "depends": [
+    "D01"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D03",
    "title": "Land, tenure and permission evidence pack",
    "group": "Land & approvals",
-   "purpose": "Record the native title claim context and permissions for each proposed use."
+   "purpose": "Record the native title claim context and permissions for each proposed use.",
+   "inputs": [
+    "Native title claim reference and mapped area",
+    "relevant claimants and authorised representatives",
+    "lot/plan where available",
+    "existing agreements",
+    "survey and access records",
+    "Original working firebreak map and source section"
+   ],
+   "sections": [
+    "Native title claim records",
+    "mapped area and boundaries",
+    "cultural authority and authorised signatories",
+    "occupancy and works permissions",
+    "access",
+    "existing agreements and unresolved claim questions",
+    "evidence index",
+    "Native title register search and agreement evidence kept separate from the working map"
+   ],
+   "checks": [
+    "Distinguish landholder approval from planning approval",
+    "never treat the firebreak trace as a boundary",
+    "identify competent reviewers for tenure questions"
+   ],
+   "sources": [
+    "redland-plan",
+    "heritage",
+    "sara",
+    "seven-mile",
+    "nntt",
+    "ntv"
+   ],
+   "depends": [
+    "D01"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D04",
    "title": "Not-for-profit purposes and ORIC rule book",
    "group": "Entities",
-   "purpose": "Prepare a tailored CATSI not-for-profit rule book for member review."
+   "purpose": "Prepare a tailored CATSI not-for-profit rule book for member review.",
+   "inputs": [
+    "Selected legal name",
+    "purposes",
+    "member eligibility",
+    "director structure",
+    "meeting choices",
+    "cultural governance protocol"
+   ],
+   "sections": [
+    "Purposes",
+    "membership",
+    "board composition",
+    "elections",
+    "meetings and quorum",
+    "disputes",
+    "conflicts",
+    "not-for-profit and winding-up clauses",
+    "rule amendments",
+    "reporting"
+   ],
+   "checks": [
+    "Map clauses to current CATSI guidance",
+    "preserve Indigenous member/director requirements",
+    "charity-compatible purposes if pursued",
+    "keep operating policies outside the rule book"
+   ],
+   "sources": [
+    "rulebook",
+    "oric",
+    "acnc"
+   ],
+   "depends": [
+    "D01",
+    "D02"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D05",
    "title": "Membership consent and register pack",
    "group": "Entities",
-   "purpose": "Prepare private membership records and the registration member list."
+   "purpose": "Prepare private membership records and the registration member list.",
+   "inputs": [
+    "Eligible member details",
+    "written consents",
+    "membership rules",
+    "records custodian"
+   ],
+   "sections": [
+    "Consent form",
+    "eligibility checklist",
+    "member and former-member register",
+    "access rights",
+    "lodgeable member-list format"
+   ],
+   "checks": [
+    "Check minimum members or exemption route",
+    "keep signed forms and identifying evidence in controlled storage",
+    "record consent dates"
+   ],
+   "sources": [
+    "membership",
+    "member-register",
+    "oric"
+   ],
+   "depends": [
+    "D04"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D06",
    "title": "Director consent, eligibility and appointment pack",
    "group": "Entities",
-   "purpose": "Prepare officeholder records for each entity."
+   "purpose": "Prepare officeholder records for each entity.",
+   "inputs": [
+    "Proposed officeholders",
+    "entity type",
+    "eligibility evidence",
+    "appointment terms",
+    "conflicts",
+    "director ID status where applicable"
+   ],
+   "sections": [
+    "Role matrix",
+    "signed consents",
+    "eligibility verification",
+    "director ID task where applicable",
+    "appointment resolutions",
+    "contact person or secretary record"
+   ],
+   "checks": [
+    "Verify current requirements separately for CATSI and ASIC",
+    "do not copy identity documents into public outputs",
+    "check Indigenous director majority for CATSI route"
+   ],
+   "sources": [
+    "oric",
+    "asic"
+   ],
+   "depends": [
+    "D01",
+    "D04"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D07",
    "title": "ORIC founding meeting and registration pack",
    "group": "Entities",
-   "purpose": "Prepare founding resolutions and a complete ORIC lodgement index."
+   "purpose": "Prepare founding resolutions and a complete ORIC lodgement index.",
+   "inputs": [
+    "Approved draft rules",
+    "member consents",
+    "director consents",
+    "meeting arrangements",
+    "exemptions if needed"
+   ],
+   "sections": [
+    "Agenda",
+    "draft resolutions",
+    "attendance and votes",
+    "minutes or circulating agreement",
+    "chair declaration",
+    "attachments index",
+    "lodgement checklist"
+   ],
+   "checks": [
+    "Verify ORIC pre-incorporation agreement threshold",
+    "record actual results only after the meeting",
+    "distinguish drafted from lodged and registered"
+   ],
+   "sources": [
+    "minutes",
+    "resolution",
+    "oric"
+   ],
+   "depends": [
+    "D04",
+    "D05",
+    "D06"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D08",
    "title": "Commercial company constitution",
    "group": "Entities",
-   "purpose": "Draft the commercial constitution around Indigenous-majority ownership and voting control."
+   "purpose": "Draft the commercial constitution around Indigenous-majority ownership and voting control.",
+   "inputs": [
+    "Company name",
+    "proposed shareholders",
+    "share classes",
+    "board appointments",
+    "reserved matters",
+    "transfer rules"
+   ],
+   "sections": [
+    "Share rights",
+    "meetings",
+    "directors",
+    "reserved matters",
+    "transfer restrictions",
+    "issue of shares",
+    "conflicts",
+    "amendment rules",
+    "execution"
+   ],
+   "checks": [
+    "Check constitution and shareholders agreement agree",
+    "stress-test dilution and voting control",
+    "founders choose control thresholds rather than an invented universal rule"
+   ],
+   "sources": [
+    "asic",
+    "fees"
+   ],
+   "depends": [
+    "D01",
+    "D02"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D09",
    "title": "Shareholders agreement and control schedule",
    "group": "Entities",
-   "purpose": "Record commercial rights and preserve the intended majority through change."
+   "purpose": "Record commercial rights and preserve the intended majority through change.",
+   "inputs": [
+    "Capital table",
+    "ownership percentages",
+    "share class votes",
+    "funding plans",
+    "founder contributions",
+    "proposed investor terms"
+   ],
+   "sections": [
+    "Ownership and voting table",
+    "Indigenous majority tests",
+    "board rights",
+    "reserved matters",
+    "dilution scenarios",
+    "transfers",
+    "pre-emption",
+    "deadlock",
+    "exit and valuation",
+    "default remedies"
+   ],
+   "checks": [
+    "Model new shares and transfers",
+    "distinguish beneficial ownership from nominee arrangements",
+    "confirm consistency with constitution and community entity relationship"
+   ],
+   "sources": [
+    "asic"
+   ],
+   "depends": [
+    "D08"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D10",
    "title": "ASIC registration and share register pack",
    "group": "Entities",
-   "purpose": "Prepare registration inputs and post-registration records."
+   "purpose": "Prepare registration inputs and post-registration records.",
+   "inputs": [
+    "Chosen structure",
+    "company name",
+    "shareholder and director consents",
+    "registered office consent",
+    "share details"
+   ],
+   "sections": [
+    "Registration input sheet",
+    "consents",
+    "share issue records",
+    "register and certificates",
+    "first board resolutions",
+    "statutory fee evidence",
+    "post-registration actions"
+   ],
+   "checks": [
+    "Recheck indexed fee",
+    "do not publish addresses or IDs",
+    "preserve exact share and vote totals",
+    "verify residency and officeholder rules"
+   ],
+   "sources": [
+    "asic",
+    "fees"
+   ],
+   "depends": [
+    "D06",
+    "D08",
+    "D09"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D11",
    "title": "Charity, tax and registration decision memo",
    "group": "Entities",
-   "purpose": "Assess ACNC and tax registrations without assuming eligibility."
+   "purpose": "Assess ACNC and tax registrations without assuming eligibility.",
+   "inputs": [
+    "Not-for-profit purposes",
+    "proposed activities",
+    "beneficiaries",
+    "trading relationship",
+    "expected turnover",
+    "tax adviser or reviewer input"
+   ],
+   "sections": [
+    "Charity eligibility and public benefit",
+    "private benefit analysis",
+    "ABN and TFN steps",
+    "GST and PAYG applicability",
+    "tax concessions",
+    "DGR separate assessment",
+    "reporting handoff"
+   ],
+   "checks": [
+    "Do not infer automatic tax exemption from incorporation",
+    "DGR is not automatic",
+    "cite current thresholds rather than guessing"
+   ],
+   "sources": [
+    "acnc",
+    "acnc-tools",
+    "oric",
+    "asic"
+   ],
+   "depends": [
+    "D04",
+    "D01"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D12",
    "title": "Inter-entity cooperation and community benefit agreement",
    "group": "Relationships",
-   "purpose": "Set the terms between the 7 Mile community and commercial entities."
+   "purpose": "Set the terms between the 7 Mile community and commercial entities.",
+   "inputs": [
+    "Asset holders",
+    "service scope",
+    "proposed benefit allocation",
+    "approved purposes",
+    "shared directors",
+    "pricing method"
+   ],
+   "sections": [
+    "Responsibilities",
+    "access and asset licences",
+    "service charges",
+    "permitted transfers",
+    "benefit mechanism",
+    "conflicts and related-party approvals",
+    "liability and insurance",
+    "termination"
+   ],
+   "checks": [
+    "No automatic charity subsidy to private shareholders",
+    "justify related-party terms",
+    "approvals by each competent entity",
+    "C-Hours create no financial claim"
+   ],
+   "sources": [
+    "acnc-tools",
+    "asic",
+    "seven-mile"
+   ],
+   "depends": [
+    "D04",
+    "D08",
+    "D09"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D13",
    "title": "Ready S.E.T. Co-op service agreement",
    "group": "Relationships",
-   "purpose": "Define the proposed external administration, employment and training service."
+   "purpose": "Define the proposed external administration, employment and training service.",
+   "inputs": [
+    "Provider legal identity and stage",
+    "scope",
+    "employing entity",
+    "pricing",
+    "training partners",
+    "data requirements"
+   ],
+   "sections": [
+    "Service levels",
+    "admin delegations",
+    "employer responsibilities",
+    "payroll and records",
+    "training delivery and RTO interface",
+    "fees",
+    "data access",
+    "IP",
+    "insurance",
+    "termination"
+   ],
+   "checks": [
+    "Confirm provider exists and has capacity before execution",
+    "accredited training requires the appropriate registered delivery arrangement",
+    "7 Mile boards retain statutory responsibilities"
+   ],
+   "sources": [
+    "set-node",
+    "set-trust",
+    "asic"
+   ],
+   "depends": [
+    "D12"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D14",
    "title": "Reviewer brief and document review register",
    "group": "Relationships",
-   "purpose": "Prepare an organised review pack, including QYAC-assisted review if agreed."
+   "purpose": "Prepare an organised review pack, including QYAC-assisted review if agreed.",
+   "inputs": [
+    "Document versions",
+    "open legal questions",
+    "proposed reviewers",
+    "review scope and capacity"
+   ],
+   "sections": [
+    "Cover brief",
+    "document/version index",
+    "questions",
+    "reviewer invitation draft",
+    "review status",
+    "comments and responses",
+    "adoption authority"
+   ],
+   "checks": [
+    "No presumed QYAC commitment",
+    "distinguish reviewed from approved",
+    "do not invent contractor quotations",
+    "keep privileged comments private"
+   ],
+   "sources": [
+    "oric",
+    "acnc-tools",
+    "asic"
+   ],
+   "depends": [
+    "D01"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D15",
    "title": "Conflict, delegations and related-party policy",
    "group": "Governance",
-   "purpose": "Create clear approval and recusal rules across the two entities."
+   "purpose": "Create clear approval and recusal rules across the two entities.",
+   "inputs": [
+    "Board composition",
+    "common officeholders",
+    "transaction types",
+    "proposed delegations",
+    "bank authorities"
+   ],
+   "sections": [
+    "Interests register",
+    "declarations",
+    "recusals and quorum",
+    "transaction approval matrix",
+    "procurement",
+    "delegations",
+    "records and review"
+   ],
+   "checks": [
+    "No self-approval",
+    "cultural permissions are outside a general spending delegation",
+    "related-party charity questions receive explicit review"
+   ],
+   "sources": [
+    "acnc-tools",
+    "oric"
+   ],
+   "depends": [
+    "D12"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D16",
    "title": "Banking and accounting setup manual",
    "group": "Governance",
-   "purpose": "Set up separate accounts and repeatable financial administration in-house."
+   "purpose": "Set up separate accounts and repeatable financial administration in-house.",
+   "inputs": [
+    "Entity IDs",
+    "accounts",
+    "bank signatories",
+    "software choice",
+    "chart of accounts",
+    "opening cash and obligations"
+   ],
+   "sections": [
+    "Bank resolutions",
+    "chart of accounts per entity",
+    "restricted funds",
+    "invoices",
+    "payroll",
+    "approvals",
+    "reimbursements",
+    "related-party reconciliation",
+    "monthly close",
+    "backup and access"
+   ],
+   "checks": [
+    "No C-Hour valuation in books",
+    "keep actual cash flows separate",
+    "record in-house setup without fictional fees",
+    "external services quoted only where genuinely needed"
+   ],
+   "sources": [
+    "asic",
+    "acnc-tools"
+   ],
+   "depends": [
+    "D10",
+    "D07",
+    "D11"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D17",
    "title": "Compliance and reporting calendar",
    "group": "Governance",
-   "purpose": "Track each entity obligation and who prepares and approves it."
+   "purpose": "Track each entity obligation and who prepares and approves it.",
+   "inputs": [
+    "Registration dates",
+    "size classifications",
+    "regulator notices",
+    "employment activities",
+    "permits",
+    "insurance renewals"
+   ],
+   "sections": [
+    "ORIC reporting and meetings",
+    "ASIC reviews",
+    "ACNC reporting if registered",
+    "tax and payroll",
+    "approvals conditions",
+    "insurance",
+    "contract renewals",
+    "reminder ownership"
+   ],
+   "checks": [
+    "Verify due dates against entity status and notices",
+    "do not assume every entity reports identically",
+    "record evidence of lodgement"
+   ],
+   "sources": [
+    "oric",
+    "asic",
+    "acnc"
+   ],
+   "depends": [
+    "D07",
+    "D10",
+    "D11"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D18",
    "title": "Council pre-lodgement brief and approvals matrix",
    "group": "Land & approvals",
-   "purpose": "Present actual activities to assessors and record the development pathway."
+   "purpose": "Present actual activities to assessors and record the development pathway.",
+   "inputs": [
+    "Parcel pack",
+    "proposed staged uses",
+    "occupant numbers and stay lengths",
+    "facilities",
+    "vehicle access",
+    "existing approvals",
+    "Use schedules D31 D32 D35 D36 D37 D39 and D40 for the selected stage"
+   ],
+   "sections": [
+    "Use-by-use descriptions",
+    "zoning and overlays",
+    "Council questions",
+    "state referrals",
+    "building/plumbing/onsite wastewater",
+    "fire/access/environment checks",
+    "evidence and conditions matrix",
+    "Separate permanent living flexible visitor places shared food service workshop and gathering questions"
+   ],
+   "checks": [
+    "Do not assume temporary means exempt",
+    "permanent residents and temporary visitors get separate assessments",
+    "obtain written guidance against lot/plan"
+   ],
+   "sources": [
+    "redland-plan",
+    "sara",
+    "heritage",
+    "epbc"
+   ],
+   "depends": [
+    "D03"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D19",
    "title": "Staged site concept and infrastructure brief",
    "group": "Land & approvals",
-   "purpose": "Translate the concept into a phased, evidence-led site programme."
+   "purpose": "Translate the concept into a phased, evidence-led site programme.",
+   "inputs": [
+    "Survey",
+    "cultural direction",
+    "approved uses",
+    "utilities",
+    "access",
+    "supplier quotes",
+    "environmental limits",
+    "Site master brief and staged service-load schedule D31 and D42"
+   ],
+   "sections": [
+    "Stage zero investigations",
+    "day activities",
+    "residency and stay options",
+    "locations subject to evidence",
+    "water/wastewater/power",
+    "emergency access",
+    "accessibility",
+    "costing and dependencies",
+    "Expandable buildings dwelling transition visitor places kitchen amenities gardens and commons interface"
+   ],
+   "checks": [
+    "Rough concept capacities are not approved bed counts",
+    "include island freight and servicing",
+    "test water and waste capacity before occupancy assumptions"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan",
+    "sara"
+   ],
+   "depends": [
+    "D02",
+    "D03",
+    "D18"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D20",
    "title": "Cultural activities business plan",
    "group": "Business & operations",
-   "purpose": "Prepare a focused plan for cultural experiences and creative activities."
+   "purpose": "Prepare a focused plan for cultural experiences and creative activities.",
+   "inputs": [
+    "Culturally approved offerings",
+    "host availability",
+    "audience evidence",
+    "booking assumptions",
+    "prices",
+    "direct costs",
+    "weather options",
+    "Ceremony and gathering brief D39 and workshop learning brief D40"
+   ],
+   "sections": [
+    "Experience menu",
+    "cultural governance",
+    "market and demand",
+    "delivery calendar",
+    "group sizes",
+    "host remuneration",
+    "transport",
+    "booking/cancellation",
+    "marketing",
+    "cash forecast",
+    "pilot measures",
+    "Distinct cultural gatherings approved public offerings and learning sessions"
+   ],
+   "checks": [
+    "Pay cultural workers for paid services",
+    "no invented permission to share knowledge",
+    "test margin per session and demand",
+    "community benefits have a stated mechanism"
+   ],
+   "sources": [
+    "business-plan",
+    "teq-research",
+    "redland-dmp",
+    "indigenous-tourism-report"
+   ],
+   "depends": [
+    "D02",
+    "D12",
+    "D18"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D21",
    "title": "Temporary accommodation and residency business plan",
    "group": "Business & operations",
-   "purpose": "Plan medium-term residencies and short stays alongside a separate permanent community living framework."
+   "purpose": "Plan medium-term residencies and short stays alongside a separate permanent community living framework.",
+   "inputs": [
+    "Approved use pathway",
+    "accommodation types",
+    "verified capacity",
+    "occupancy assumptions",
+    "stay durations",
+    "nightly rates",
+    "operating and capital costs",
+    "Permanent living framework D32 and flexible-place plan D36"
+   ],
+   "sections": [
+    "Visitor versus residency types",
+    "access and amenities",
+    "demand and seasonality",
+    "staffing and cleaning",
+    "utilities",
+    "occupancy scenarios",
+    "booking terms",
+    "operating cash flow",
+    "cash break-even",
+    "staged release",
+    "Medium-term residency and short-stay inventory kept separate from permanent homes"
+   ],
+   "checks": [
+    "Include closures and low season",
+    "prevent double counting bundled activity revenue",
+    "avoid marketing unapproved inventory",
+    "assess tenancy implications for longer stays"
+   ],
+   "sources": [
+    "business-plan",
+    "redland-plan",
+    "teq-research",
+    "redland-dmp"
+   ],
+   "depends": [
+    "D18",
+    "D19"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D22",
    "title": "Cash budget and scenario model specification",
    "group": "Business & operations",
-   "purpose": "Define a transparent cash forecast for each entity and consolidated view."
+   "purpose": "Define a transparent cash forecast for each entity and consolidated view.",
+   "inputs": [
+    "Quoted costs",
+    "financing assumptions",
+    "activity sessions",
+    "occupancy",
+    "rate inputs",
+    "staffing",
+    "capital schedule",
+    "taxes",
+    "Staged modular kitchen growing workshop and utilities costs"
+   ],
+   "sections": [
+    "Assumption table with evidence dates",
+    "monthly cash flows",
+    "separate entity accounts",
+    "shared cost allocation",
+    "base/low/high scenarios",
+    "capital timing",
+    "break-even",
+    "funding gap",
+    "Stage-level capital and ongoing service costs with no assumed sale of all concept capacity"
+   ],
+   "checks": [
+    "Use real wages and employment on-costs",
+    "no speculative grant commitments",
+    "do not count C-Hours as income assets equity or liability",
+    "include freight maintenance wastewater and insurance"
+   ],
+   "sources": [
+    "business-plan",
+    "fees"
+   ],
+   "depends": [
+    "D20",
+    "D21",
+    "D16"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D23",
    "title": "Visitor booking terms and operating handbook",
    "group": "Business & operations",
-   "purpose": "Prepare practical booking, visitor conduct and daily operating procedures."
+   "purpose": "Prepare practical booking, visitor conduct and daily operating procedures.",
+   "inputs": [
+    "Approved activities",
+    "guest types",
+    "booking channels",
+    "access needs",
+    "insurance",
+    "staffing",
+    "cultural protocol",
+    "Shared-life handbook D43 and actual facility routines"
+   ],
+   "sections": [
+    "Bookings",
+    "cancellations and refunds",
+    "cultural conduct",
+    "accessibility",
+    "check-in/out",
+    "food and amenities",
+    "complaints",
+    "privacy",
+    "daily opening/closing",
+    "incidents",
+    "Permanent resident versus guest rules and shared kitchen workshop and garden handoffs"
+   ],
+   "checks": [
+    "Avoid blanket liability waivers or unsupported refund exclusions",
+    "Australian consumer requirements get current review",
+    "state approved operating limits"
+   ],
+   "sources": [
+    "business-plan",
+    "redland-plan"
+   ],
+   "depends": [
+    "D20",
+    "D21",
+    "D02"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D24",
    "title": "Safety, emergency and insurance pack",
    "group": "Business & operations",
-   "purpose": "Prepare a site-specific risk and emergency plan tied to actual services."
+   "purpose": "Prepare a site-specific risk and emergency plan tied to actual services.",
+   "inputs": [
+    "Site survey",
+    "hazards",
+    "visitor types",
+    "staff capabilities",
+    "emergency access",
+    "insurance proposals",
+    "approved activities",
+    "Dwelling modular vehicle workshop garden and food-service hazards for the selected stage"
+   ],
+   "sections": [
+    "Risk register",
+    "bushfire and evacuation",
+    "medical emergencies",
+    "water and weather",
+    "tools/food/vehicles",
+    "incident reporting",
+    "drills",
+    "insurer declarations",
+    "coverage gaps",
+    "Resident and guest evacuation accessible movement cold-chain outage and repair session risks"
+   ],
+   "checks": [
+    "Emergency access checked on ground",
+    "no fabricated fire approvals",
+    "cover actual accommodation and activities",
+    "test communications during outage"
+   ],
+   "sources": [
+    "redland-plan",
+    "sara",
+    "business-plan"
+   ],
+   "depends": [
+    "D19",
+    "D20",
+    "D21"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D25",
    "title": "Employment, training and volunteering plan",
    "group": "Business & operations",
-   "purpose": "Connect work roles and learning to staged operations."
+   "purpose": "Connect work roles and learning to staged operations.",
+   "inputs": [
+    "Employing entity",
+    "paid roles",
+    "worker classifications",
+    "training goals",
+    "provider identity",
+    "volunteer activities",
+    "Growing kitchen workshop maintenance hosting and site-preparation roles"
+   ],
+   "sections": [
+    "Role roster",
+    "award/classification verification tasks",
+    "payroll responsibilities",
+    "inductions",
+    "cultural mentoring",
+    "training and RTO arrangements",
+    "volunteer consent",
+    "non-financial recognition",
+    "Try-one-skill learning rotations with actual mentoring and separate paid and voluntary roles"
+   ],
+   "checks": [
+    "Volunteering does not replace wages or rostered paid work",
+    "verify Fair Work requirements",
+    "C-Hours carry no financial aspect",
+    "training claims match actual accreditation"
+   ],
+   "sources": [
+    "set-node",
+    "set-trust",
+    "business-plan"
+   ],
+   "depends": [
+    "D13",
+    "D20",
+    "D21"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D26",
    "title": "ICIP, media, privacy and AI-use permissions",
    "group": "Governance",
-   "purpose": "Set boundaries for cultural knowledge, personal records and public material."
+   "purpose": "Set boundaries for cultural knowledge, personal records and public material.",
+   "inputs": [
+    "Cultural authority protocol",
+    "content types",
+    "data users",
+    "retention choices",
+    "AI tools",
+    "permission owners"
+   ],
+   "sections": [
+    "ICIP permissions",
+    "recording and image consent",
+    "restricted material",
+    "AI processing and training choices",
+    "approved publication",
+    "withdrawal",
+    "access/retention",
+    "breaches",
+    "public summary rules"
+   ],
+   "checks": [
+    "No blanket transfer of cultural rights",
+    "public web publication does not authorise unrestricted AI reuse",
+    "signed consents IDs private meeting notes and restricted knowledge stay out of repository"
+   ],
+   "sources": [
+    "heritage",
+    "heritage-search",
+    "acnc-tools"
+   ],
+   "depends": [
+    "D02"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D27",
    "title": "Agency engagement and written-answer register",
    "group": "Relationships",
-   "purpose": "Organise useful questions and responses across government and industry."
+   "purpose": "Organise useful questions and responses across government and industry.",
+   "inputs": [
+    "Parcel pack",
+    "proposal stages",
+    "prior contact notes approved for use",
+    "specific questions",
+    "authority roles"
+   ],
+   "sections": [
+    "Agency remit",
+    "request and evidence pack",
+    "response dates",
+    "written references",
+    "actions",
+    "dependencies",
+    "next contact",
+    "public/private split"
+   ],
+   "checks": [
+    "Political goodwill is not approval or funding",
+    "do not repeat introductory meetings as prerequisite",
+    "no messages sent without explicit instruction"
+   ],
+   "sources": [
+    "tourism-hub",
+    "redland-plan",
+    "sara",
+    "thrive",
+    "iba"
+   ],
+   "depends": [
+    "D18"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D28",
    "title": "Funding, procurement and asset register",
    "group": "Governance",
-   "purpose": "Record actual funding opportunities, purchasing and assets without reliance on grants."
+   "purpose": "Record actual funding opportunities, purchasing and assets without reliance on grants.",
+   "inputs": [
+    "Operating model",
+    "funding needs",
+    "eligibility",
+    "current rounds",
+    "asset holder",
+    "quotes",
+    "prior useful studies",
+    "Modular supplier evidence D35 and separate tool owners D40"
+   ],
+   "sections": [
+    "Opportunity evidence",
+    "eligibility and deadlines",
+    "use of funds",
+    "restrictions",
+    "quotations",
+    "procurement approvals",
+    "asset title",
+    "maintenance",
+    "report obligations",
+    "Freight foundations services cold storage growing tools and maintenance by chosen stage"
+   ],
+   "checks": [
+    "No grant marked secured without evidence",
+    "no unverified claims about prior Minjerribah Futures spending",
+    "previous work assessed for relevance and reuse",
+    "funding stays separate from C-Hours"
+   ],
+   "sources": [
+    "qld-support",
+    "iba",
+    "tourism-hub"
+   ],
+   "depends": [
+    "D22",
+    "D15"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D29",
    "title": "Pilot readiness and opening decision pack",
    "group": "Business & operations",
-   "purpose": "Bring evidence together for a bounded first activity or stay stage."
+   "purpose": "Bring evidence together for a bounded first activity or stay stage.",
+   "inputs": [
+    "Adopted policies",
+    "permit conditions",
+    "signed access rights",
+    "insurance",
+    "staff induction",
+    "cash runway",
+    "booking readiness",
+    "Only the site-specific briefs relevant to the proposed first stage"
+   ],
+   "sections": [
+    "Stage scope",
+    "accountable operator",
+    "approval evidence",
+    "cultural permission",
+    "emergency drill",
+    "utilities and occupancy checks",
+    "financial readiness",
+    "open issues",
+    "board decision and review date",
+    "Separate permanent-living activity and stay decisions with chosen-stage service commissioning evidence"
+   ],
+   "checks": [
+    "No opening declared from this checklist alone",
+    "limit scope to evidenced permissions",
+    "day activities and accommodation have separate release decisions"
+   ],
+   "sources": [
+    "redland-plan",
+    "seven-mile",
+    "heritage"
+   ],
+   "depends": [
+    "D18",
+    "D23",
+    "D24",
+    "D25",
+    "D26"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D30",
    "title": "Decision, version and public progress register",
    "group": "Foundations",
-   "purpose": "Keep a reliable administration trail without exposing private records."
+   "purpose": "Keep a reliable administration trail without exposing private records.",
+   "inputs": [
+    "Document owners",
+    "approved public statuses",
+    "adoption evidence",
+    "change proposals",
+    "source corrections",
+    "Original-plan mapping and source arithmetic register D31"
+   ],
+   "sections": [
+    "Decision IDs",
+    "versions",
+    "reviewer outcomes",
+    "actual adoption records",
+    "publication approvals",
+    "change log",
+    "evidence references",
+    "correction process",
+    "Decisions to retain revise defer or decline original concept elements"
+   ],
+   "checks": [
+    "Seeded tasks are to do, not completed",
+    "local browser ticks are personal working notes",
+    "approved public status changes go through repository review"
+   ],
+   "sources": [
+    "network",
+    "oric",
+    "acnc-tools"
+   ],
+   "depends": [
+    "D01"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D31",
    "title": "7 Mile site master brief and concept register",
    "group": "Land & approvals",
-   "purpose": "Turn the original Noonuccal-led living-community concept into a staged site brief with a traceable area and use register."
+   "purpose": "Turn the original Noonuccal-led living-community concept into a staged site brief with a traceable area and use register.",
+   "inputs": [
+    "Original page and working map",
+    "native title claim records",
+    "cultural direction",
+    "on-ground observations",
+    "proposed household and visitor uses"
+   ],
+   "sections": [
+    "15-acre site description versus 13.4-acre firebreak trace",
+    "1.02 km measured path",
+    "site-use schedule",
+    "concept quantities and arithmetic",
+    "retained scrub and cultural exclusions",
+    "quiet living and vehicle separation",
+    "small-cluster layout options",
+    "stage and evidence register"
+   ],
+   "checks": [
+    "Keep described area separate from measured trace and surveyed boundary",
+    "distinguish buildings, pitches and people",
+    "preserve source figures as estimates",
+    "do not turn the concept into a commitment"
+   ],
+   "sources": [
+    "seven-mile",
+    "nntt",
+    "ntv"
+   ],
+   "depends": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D32",
    "title": "Permanent community living and residency framework",
    "group": "Business & operations",
-   "purpose": "Plan permanent residents, medium-term residencies and short stays as three distinct parts of community life."
+   "purpose": "Plan permanent residents, medium-term residencies and short stays as three distinct parts of community life.",
+   "inputs": [
+    "Cultural direction",
+    "resident aspirations",
+    "family and accessibility needs",
+    "proposed stay lengths",
+    "permissions",
+    "entity responsibilities"
+   ],
+   "sections": [
+    "Permanent living purpose",
+    "resident and guest categories",
+    "allocation and eligibility choices",
+    "occupancy arrangement review",
+    "privacy and quiet areas",
+    "children and accessibility",
+    "resident contributions and service costs",
+    "arrival departure and dispute process",
+    "community versus commercial operator responsibilities"
+   ],
+   "checks": [
+    "Do not replace permanent living with visitor accommodation",
+    "no assumed resident eligibility or signed occupancy rights",
+    "voluntary contribution and C-Hours do not buy occupancy or replace wages"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan"
+   ],
+   "depends": [
+    "D02",
+    "D03",
+    "D12",
+    "D31"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D33",
    "title": "Site clean-up and material sorting plan",
    "group": "Land & approvals",
-   "purpose": "Organise the clean-up, sorting and on-ground recording already identified in the original concept."
+   "purpose": "Organise the clean-up, sorting and on-ground recording already identified in the original concept.",
+   "inputs": [
+    "Site walk and permitted access",
+    "material ownership",
+    "existing piles and structures",
+    "cultural exclusions",
+    "disposal options",
+    "crew skills"
+   ],
+   "sections": [
+    "Photographic and condition baseline",
+    "cultural no-disturbance areas",
+    "item owner and handover record",
+    "repair reuse parts recycle and disposal categories",
+    "unknown-material isolation and review",
+    "work sequence",
+    "transport and storage",
+    "daily close and outcome evidence"
+   ],
+   "checks": [
+    "No assumed permission to clear vegetation or take objects",
+    "unknown batteries chemicals and suspect materials get competent handling review",
+    "clean-up records do not authorise later building works"
+   ],
+   "sources": [
+    "seven-mile",
+    "tip-loop",
+    "tip-loop-design"
+   ],
+   "depends": [
+    "D02",
+    "D03",
+    "D31"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D34",
    "title": "Existing dwelling and replacement-home transition brief",
    "group": "Land & approvals",
-   "purpose": "Evaluate repurposing the handmade dwelling after an expandable replacement home is established."
+   "purpose": "Evaluate repurposing the handmade dwelling after an expandable replacement home is established.",
+   "inputs": [
+    "Current occupants and agreed preferences kept private",
+    "dwelling condition",
+    "service connections",
+    "replacement-home specification",
+    "proposed shared uses"
+   ],
+   "sections": [
+    "Current use and condition",
+    "replacement-home option",
+    "private continuity of accommodation",
+    "relocation and commissioning sequence",
+    "shared-use alternatives",
+    "repair and accessibility requirements",
+    "services and fire review",
+    "operator and maintenance owner",
+    "decision and handover"
+   ],
+   "checks": [
+    "Do not describe relocation or repurposing as agreed",
+    "replacement suitability and permissions precede any displacement",
+    "record a retain repair or defer option"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan"
+   ],
+   "depends": [
+    "D03",
+    "D31",
+    "D35"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D35",
    "title": "Modular buildings and staged procurement schedule",
    "group": "Land & approvals",
-   "purpose": "Test the proposed expandable buildings and standard containers against real uses, island delivery and service capacity."
+   "purpose": "Test the proposed expandable buildings and standard containers against real uses, island delivery and service capacity.",
+   "inputs": [
+    "Original quantity schedule",
+    "household and studio needs",
+    "supplier dimensions and evidence",
+    "freight access",
+    "foundations",
+    "utility loads",
+    "actual quotes"
+   ],
+   "sections": [
+    "20 expandable 40-foot options at about 74 m2 each",
+    "20 expandable 20-foot options at about 37 m2 each",
+    "30 standard 20-foot options at about 15 m2 each",
+    "use and occupancy for each type",
+    "foundations and assembly",
+    "ferry freight unloading and lifting",
+    "ventilation shade and accessibility",
+    "cost and maintenance schedule",
+    "staged purchase or hire decision"
+   ],
+   "checks": [
+    "70 proposed structures is not 70 dwellings or a bed count",
+    "supplier dimensions replace rounded concept areas",
+    "no automatic exemption for containers or removable structures",
+    "no order is implied by a planning quantity"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan",
+    "business-plan"
+   ],
+   "depends": [
+    "D03",
+    "D18",
+    "D31"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D36",
    "title": "Flexible visitor places and vehicle movement plan",
    "group": "Land & approvals",
-   "purpose": "Develop the tent, van, caravan, bus and house-truck options alongside sandy tracks and turning space."
+   "purpose": "Develop the tent, van, caravan, bus and house-truck options alongside sandy tracks and turning space.",
+   "inputs": [
+    "Original visitor-place mix",
+    "stay categories",
+    "vehicle dimensions",
+    "access observations",
+    "amenity capacity",
+    "proposed circulation and separation"
+   ],
+   "sections": [
+    "40 tent swag or small-van options at about 65 m2 each",
+    "15 caravan or larger-rig options at about 90 m2 each",
+    "10 bus or house-truck options at about 125 m2 each",
+    "spacing shade and drainage",
+    "arrival and unloading",
+    "parking and pedestrians",
+    "sandy-track options around 4 m width",
+    "turning and emergency movement",
+    "operating capacity by stage"
+   ],
+   "checks": [
+    "65 flexible places is not a people or beds limit",
+    "the roughly 800 m track equivalent is an area exercise not a surveyed road length",
+    "assess permanent vehicle living separately from visitor stays"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan"
+   ],
+   "depends": [
+    "D18",
+    "D21",
+    "D31",
+    "D32"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D37",
    "title": "Shared kitchen cold storage and amenities operating brief",
    "group": "Business & operations",
-   "purpose": "Plan the shared kitchen, cold storage and three amenity blocks as serviced community facilities."
+   "purpose": "Plan the shared kitchen, cold storage and three amenity blocks as serviced community facilities.",
+   "inputs": [
+    "Proposed meal and food sales model",
+    "actual users by stage",
+    "kitchen location",
+    "cold-chain loads",
+    "amenities and accessibility needs",
+    "utilities"
+   ],
+   "sections": [
+    "Shared kitchen and commercial service choices",
+    "roughly 350 m2 combined concept allowance",
+    "three amenity-block options",
+    "toilets showers laundry and accessibility",
+    "food-business questions",
+    "cold storage and outage response",
+    "cleaning and bookings",
+    "household and event access",
+    "paid roles consumables and maintenance"
+   ],
+   "checks": [
+    "An area allowance does not establish facility capacity",
+    "confirm food design and licensing pathway with Council for actual activities",
+    "keep private household cooking separate from public food service assumptions"
+   ],
+   "sources": [
+    "seven-mile",
+    "food-business",
+    "redland-plan"
+   ],
+   "depends": [
+    "D18",
+    "D31",
+    "D32",
+    "D42"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D38",
    "title": "Food forest gardens and Tower Farm plan",
    "group": "Business & operations",
-   "purpose": "Bring the food forest, bush orchard, gardens, bush tucker nursery, Tower Farm and Seedling Hub into a practical growing programme."
+   "purpose": "Bring the food forest, bush orchard, gardens, bush tucker nursery, Tower Farm and Seedling Hub into a practical growing programme.",
+   "inputs": [
+    "Cultural plant knowledge permissions",
+    "soil and water observations",
+    "species choices",
+    "growing skills",
+    "kitchen needs",
+    "seasonal labour",
+    "trial equipment costs"
+   ],
+   "sections": [
+    "Food forest and bush orchard concept around 18000 m2",
+    "gardens and bush tucker nursery around 6000 m2",
+    "Tower Farm and Seedling Hub around 1000 m2 beside the kitchen",
+    "soil and irrigation trials",
+    "authorised propagation and cultural knowledge",
+    "harvest and kitchen handoff",
+    "compost and pest practices",
+    "seasonal roster",
+    "staged yield and cost evidence"
+   ],
+   "checks": [
+    "No invented yields or species permissions",
+    "soil water and shade observations precede planting commitments",
+    "separate food forest orchard nursery and tower-system needs",
+    "tower production does not replace the broader gardens"
+   ],
+   "sources": [
+    "seven-mile",
+    "food-business"
+   ],
+   "depends": [
+    "D02",
+    "D31",
+    "D42"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D39",
    "title": "Ceremony cultural grounds and gathering brief",
    "group": "Business & operations",
-   "purpose": "Plan ceremony grounds, yarning, teaching and gathering under the relevant Noonuccal cultural direction."
+   "purpose": "Plan ceremony grounds, yarning, teaching and gathering under the relevant Noonuccal cultural direction.",
+   "inputs": [
+    "Cultural decision process",
+    "approved public activities",
+    "private restricted areas",
+    "noise and privacy preferences",
+    "gathering needs",
+    "access"
+   ],
+   "sections": [
+    "Ceremony and cultural grounds concept around 8000 m2",
+    "yarning and teaching spaces",
+    "restricted and public boundaries",
+    "quiet hours and event scheduling",
+    "shade and accessible paths",
+    "host and cultural remuneration",
+    "recording permissions",
+    "visitor conduct",
+    "restoration after gatherings"
+   ],
+   "checks": [
+    "Do not invent ceremonies motifs names or authority",
+    "a mapped allowance is not an event attendance limit",
+    "cultural use is not automatically a saleable tourism product"
+   ],
+   "sources": [
+    "seven-mile",
+    "heritage",
+    "heritage-search"
+   ],
+   "depends": [
+    "D02",
+    "D20",
+    "D26",
+    "D31"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D40",
    "title": "7 Mile making repair and tool-sharing brief",
    "group": "Business & operations",
-   "purpose": "Define a suitable making and learning space at 7 Mile with practical links to the separate Maker-Space and Tip Loop proposals."
+   "purpose": "Define a suitable making and learning space at 7 Mile with practical links to the separate Maker-Space and Tip Loop proposals.",
+   "inputs": [
+    "Local making needs",
+    "repair skills",
+    "cultural direction",
+    "available tools",
+    "noise and dust separation",
+    "storage",
+    "maintenance stewards"
+   ],
+   "sections": [
+    "Small first workshop scope",
+    "clean learning and dirty work zones",
+    "repair intake and consent",
+    "tool ownership borrowing and induction",
+    "parts library and material rack",
+    "supervised learning rotations",
+    "dust power noise and fire review",
+    "consumables and maintenance",
+    "public outcome records"
+   ],
+   "checks": [
+    "The Dunwich Maker-Space is a separate proposal",
+    "avoid copying its full industrial equipment wish list into 7 Mile procurement",
+    "no waste-centre collection or free access to partner tools is assumed"
+   ],
+   "sources": [
+    "seven-mile",
+    "maker",
+    "maker-proposal",
+    "maker-tools",
+    "tip-loop-design"
+   ],
+   "depends": [
+    "D25",
+    "D31",
+    "D33"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D41",
    "title": "Connected labs and service interface register",
    "group": "Relationships",
-   "purpose": "Record useful relationships with Maker-Space, Tip Loop and Capsule Surge without assuming shared sites, ownership or agreements."
+   "purpose": "Record useful relationships with Maker-Space, Tip Loop and Capsule Surge without assuming shared sites, ownership or agreements.",
+   "inputs": [
+    "Linked public plans",
+    "proposed contacts",
+    "7 Mile needs",
+    "transport distances",
+    "service costs",
+    "legal operators",
+    "scope and permissions"
+   ],
+   "sections": [
+    "Separate site and operator register",
+    "repair training and tool-loan possibilities",
+    "consentful recovered-material handover",
+    "visiting-worker and specialist-stay compatibility",
+    "optional local-compute brief",
+    "transport and scheduling",
+    "proposed agreement and responsibility matrix",
+    "source conflicts",
+    "confirm defer or decline choices"
+   ],
+   "checks": [
+    "Maker-Space Dunwich and site-neutral Capsule Surge are not established at 7 Mile",
+    "no clinical service compute rack or partner commitment is inferred",
+    "older financial C-Hour framing is excluded"
+   ],
+   "sources": [
+    "seven-mile",
+    "maker",
+    "tip-loop",
+    "tip-governance",
+    "capsule",
+    "capsule-boundaries",
+    "set-node"
+   ],
+   "depends": [
+    "D12",
+    "D13",
+    "D31",
+    "D40"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D42",
    "title": "Commons water harvesting and site services plan",
    "group": "Land & approvals",
-   "purpose": "Coordinate commons, water harvesting and the service loads behind homes, gardens, kitchens and visitor places."
+   "purpose": "Coordinate commons, water harvesting and the service loads behind homes, gardens, kitchens and visitor places.",
+   "inputs": [
+    "On-ground ground-level and drainage observations",
+    "utilities evidence",
+    "household and guest scenarios",
+    "garden loads",
+    "kitchen and cold-storage equipment",
+    "access and outage needs"
+   ],
+   "sections": [
+    "Commons and water-harvesting concept around 8159 m2",
+    "potable and non-potable uses",
+    "roof catchments storage and irrigation",
+    "toilets showers laundry and wastewater",
+    "power cold chain and communications",
+    "shade and meeting space",
+    "drainage and rainfall response",
+    "service-load scenarios",
+    "maintenance and outage actions"
+   ],
+   "checks": [
+    "Raised dry ground described in the concept is not a flood or drainage assessment",
+    "no assumed creek extraction",
+    "no verified water yield wastewater capacity or available utility connection",
+    "use stage-specific demand rather than all concept structures at once"
+   ],
+   "sources": [
+    "seven-mile",
+    "redland-plan",
+    "capsule-boundaries"
+   ],
+   "depends": [
+    "D03",
+    "D18",
+    "D31"
+   ],
+   "owner": "Founding group"
   },
   {
    "id": "D43",
    "title": "Shared community life and stewardship handbook",
    "group": "Business & operations",
-   "purpose": "Make everyday life, welcoming, learning and stewardship work across residents, guests and cultural hosts."
+   "purpose": "Make everyday life, welcoming, learning and stewardship work across residents, guests and cultural hosts.",
+   "inputs": [
+    "Resident preferences",
+    "cultural governance",
+    "activity calendar",
+    "staffing",
+    "kitchen and workshop arrangements",
+    "contributions",
+    "complaint contacts"
+   ],
+   "sections": [
+    "Welcome and plain-language community agreements",
+    "quiet living and visiting hours",
+    "shared cooking gardens tools and facilities",
+    "resident guest and host responsibilities",
+    "cultural gathering calendar",
+    "learning and paid-work pathways",
+    "voluntary C-Hour recognition",
+    "mediation and escalation",
+    "cleaning maintenance and review"
+   ],
+   "checks": [
+    "Community agreement does not substitute for occupancy or employment rights",
+    "no compulsory cultural participation",
+    "keep private household details private",
+    "C-Hours create no financial or occupancy entitlement"
+   ],
+   "sources": [
+    "seven-mile",
+    "maker",
+    "set-node"
+   ],
+   "depends": [
+    "D12",
+    "D25",
+    "D26",
+    "D32",
+    "D37",
+    "D39"
+   ],
+   "owner": "Founding group"
+  }
+ ],
+ "refs": [
+  {
+   "id": "oric",
+   "title": "ORIC: register a new corporation",
+   "url": "https://www.oric.gov.au/start-corporation/registration-processes-and-ORIC-support/register-new-corporation"
+  },
+  {
+   "id": "rulebook",
+   "title": "ORIC condensed rule book",
+   "url": "https://www.oric.gov.au/for-corporations/rule-books"
+  },
+  {
+   "id": "minutes",
+   "title": "ORIC pre-incorporation meeting minutes",
+   "url": "https://www.oric.gov.au/start-corporation/registration-processes-and-ORIC-support/register-new-corporation"
+  },
+  {
+   "id": "resolution",
+   "title": "ORIC circulating pre-incorporation consent",
+   "url": "https://www.oric.gov.au/start-corporation/registration-processes-and-ORIC-support/register-new-corporation"
+  },
+  {
+   "id": "membership",
+   "title": "ORIC membership application",
+   "url": "https://www.oric.gov.au/start-corporation/registration-processes-and-ORIC-support/register-new-corporation"
+  },
+  {
+   "id": "member-register",
+   "title": "ORIC member register",
+   "url": "https://www.oric.gov.au/start-corporation/registration-processes-and-ORIC-support/register-new-corporation"
+  },
+  {
+   "id": "asic",
+   "title": "ASIC: register a company",
+   "url": "https://www.asic.gov.au/for-business-and-companies/companies/register-a-company"
+  },
+  {
+   "id": "fees",
+   "title": "ASIC fee indexation",
+   "url": "https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation"
+  },
+  {
+   "id": "acnc",
+   "title": "ACNC charity application",
+   "url": "https://www.acnc.gov.au/for-charities/start-charity/apply"
+  },
+  {
+   "id": "acnc-tools",
+   "title": "ACNC governance templates",
+   "url": "https://www.acnc.gov.au/tools/templates"
+  },
+  {
+   "id": "business-plan",
+   "title": "Australian Government business plan template",
+   "url": "https://business.gov.au/planning/business-plans/develop-your-business-plan"
+  },
+  {
+   "id": "redland-plan",
+   "title": "Redland City Plan and maps",
+   "url": "https://www.redland.qld.gov.au/Planning-building-and-development/Redland-City-Plan/Redland-City-Plan-documents"
+  },
+  {
+   "id": "redland-dmp",
+   "title": "Redlands Coast Destination Management Plan 2023-2028",
+   "url": "https://www.redland.qld.gov.au/About-Council/Strategy-Planning-and-Policy/Redlands-Coast-Destination-Management-Plan-2023-2028"
+  },
+  {
+   "id": "sara",
+   "title": "Queensland State Assessment and Referral Agency",
+   "url": "https://www.planning.qld.gov.au/planning-framework/state-assessment-and-referral-agency"
+  },
+  {
+   "id": "heritage",
+   "title": "Queensland cultural heritage duty of care",
+   "url": "https://www.qld.gov.au/firstnations/environment-land-use-native-title/cultural-heritage/cultural-heritage-duty-of-care"
+  },
+  {
+   "id": "heritage-search",
+   "title": "Queensland cultural heritage database and register",
+   "url": "https://www.qld.gov.au/firstnations/environment-land-use-native-title/cultural-heritage/cultural-heritage-database-and-register"
+  },
+  {
+   "id": "tourism-hub",
+   "title": "Queensland Tourism Support Hub",
+   "url": "https://www.detsi.qld.gov.au/tourism/tourism-support/support-hub"
+  },
+  {
+   "id": "teq-research",
+   "title": "Tourism and Events Queensland: research",
+   "url": "https://teq.queensland.com/au/en/industry/research-and-insights"
+  },
+  {
+   "id": "indigenous-tourism-report",
+   "title": "Queensland Indigenous Tourism Sector Analysis",
+   "url": "https://teq.queensland.com/content/dam/teq/corporate/corporate-searchable-assets/industry/research/special-reports/Indigenous-Tourism-Sector-Analysis.pdf"
+  },
+  {
+   "id": "qld-support",
+   "title": "Business Queensland: Indigenous business support",
+   "url": "https://www.business.qld.gov.au/running-business/support-services/programs-networks/indigenous"
+  },
+  {
+   "id": "iba",
+   "title": "Indigenous Business Australia",
+   "url": "https://business.gov.au/expertise-and-advice/indigenous-business-australia"
+  },
+  {
+   "id": "thrive",
+   "title": "Austrade: THRIVE 2030",
+   "url": "https://www.austrade.gov.au/en/how-we-can-help-you/programs-and-services/thrive-2030-strategy"
+  },
+  {
+   "id": "epbc",
+   "title": "DCCEEW: referral applications and proposals",
+   "url": "https://www.dcceew.gov.au/environment/epbc/advice/referral-applications-and-proposals"
+  },
+  {
+   "id": "seven-mile",
+   "title": "Existing 7 Mile concept",
+   "url": "https://auraofintelligence.github.io/multi-site-Minjerribah-network/seven-mile.html"
+  },
+  {
+   "id": "network",
+   "title": "Minjerribah network site map",
+   "url": "https://auraofintelligence.github.io/multi-site-Minjerribah-network/sitemap.html"
+  },
+  {
+   "id": "set-node",
+   "title": "Ready S.E.T. Co-op Cultural Intelligence Node",
+   "url": "https://auraofintelligence.github.io/ready-set-co-op-cultural-intelligence-node/"
+  },
+  {
+   "id": "set-trust",
+   "title": "Ready S.E.T. Co-op Trust Hub",
+   "url": "https://readysetco-op.com/"
+  },
+  {
+   "id": "maker",
+   "title": "Straddie Maker-Space Lab",
+   "url": "https://auraofintelligence.github.io/straddie-makerspace-lab/"
+  },
+  {
+   "id": "maker-proposal",
+   "title": "Maker-Space: room and location proposal",
+   "url": "https://auraofintelligence.github.io/straddie-makerspace-lab/proposal.html"
+  },
+  {
+   "id": "maker-tools",
+   "title": "Maker-Space: compact tools and stewardship",
+   "url": "https://auraofintelligence.github.io/straddie-makerspace-lab/tools.html"
+  },
+  {
+   "id": "tip-loop",
+   "title": "Straddie Tip Loop Lab",
+   "url": "https://auraofintelligence.github.io/straddie-tip-loop-lab/"
+  },
+  {
+   "id": "tip-loop-design",
+   "title": "Tip Loop: lawful handover and recovery",
+   "url": "https://auraofintelligence.github.io/straddie-tip-loop-lab/loop.html"
+  },
+  {
+   "id": "tip-governance",
+   "title": "Tip Loop: pilot governance",
+   "url": "https://auraofintelligence.github.io/straddie-tip-loop-lab/governance.html"
+  },
+  {
+   "id": "capsule",
+   "title": "Straddie Capsule Surge Lab",
+   "url": "https://auraofintelligence.github.io/straddie-capsule-surge-lab/"
+  },
+  {
+   "id": "capsule-boundaries",
+   "title": "Capsule Surge: location and operating boundaries",
+   "url": "https://auraofintelligence.github.io/straddie-capsule-surge-lab/boundaries.html"
+  },
+  {
+   "id": "nntt",
+   "title": "NNTT: search native title registers and applications",
+   "url": "https://www.nntt.gov.au/search-the-registers"
+  },
+  {
+   "id": "ntv",
+   "title": "NNTT: Native Title Vision",
+   "url": "https://www.nntt.gov.au/assistance/geospatial/native-title-vision"
+  },
+  {
+   "id": "food-business",
+   "title": "Redland: starting a new food business",
+   "url": "https://www.redland.qld.gov.au/Community-safety-and-health/Food-health-and-safety/Starting-a-new-food-business"
   }
  ]
 };

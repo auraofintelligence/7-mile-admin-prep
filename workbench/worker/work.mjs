@@ -1,5 +1,6 @@
 // Working records for the committee. Every write carries a version check and an audit line.
 import { fail, json, now, id, payload, field, requireRole, auditStatement } from './shared.mjs';
+import PROMPTS from './prompt-data.mjs';
 import { DESKS, ENTITIES, FORMATION, TASKS, TASK_STATUS, DESK_STATUS, FORMATION_STATUS, RECORD_KINDS,
   EDIT_ROLES, EXPORT_ROLES, ROLE_KEYS, CULTURAL_ROLE, taskById, publicModel } from './model.mjs';
 
@@ -44,6 +45,8 @@ export async function workRoutes(req, env, path, me) {
   const editable = () => requireRole(me, EDIT_ROLES);
 
   if (path === '/api/model' && m === 'GET') { readable(); return json(publicModel()); }
+  const bm = path.match(/^\/api\/briefs\/(D\d{2})$/);
+  if (bm && m === 'GET') { readable(); const prompt = PROMPTS[bm[1]]; if (!prompt) fail(404, 'No such brief.', 'not_found'); return json({ id: bm[1], prompt }); }
 
   if (path === '/api/state' && m === 'GET') {
     readable();

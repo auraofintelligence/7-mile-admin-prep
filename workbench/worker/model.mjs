@@ -99,5 +99,5 @@ export const taskById = id => TASKS.find(t => t.id === id);
 export function publicModel() {
   return { entities: ENTITIES, stages: STAGES.map(({ n, title }) => ({ n, title })), desks: DESKS, deskStatus: DESK_STATUS,
     grantPaths: GRANT_PATHS, grantsLab: GRANTS_LAB, cofund: COFUND, taskStatus: TASK_STATUS, formationStatus: FORMATION_STATUS, formation: FORMATION, roles: ROLES, recordKinds: RECORD_KINDS,
-    tasks: TASKS, docs: DOCS, planVersion: PLAN.version, planUpdated: PLAN.updated };
+    tasks: TASKS, docs: DOCS, refs: PLAN.refs || [], planVersion: PLAN.version, planUpdated: PLAN.updated };
 }

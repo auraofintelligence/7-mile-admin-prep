@@ -85,7 +85,7 @@ async function start(identity) {
 function go(t, extra = '') { location.hash = t + extra; }
 function route() {
   const [t, arg] = location.hash.slice(1).split('/');
-  tab = ['overview', 'committee', 'bodies', 'decisions', 'grants', 'consent', 'audit', 'people', 'export', 'sheets'].includes(t) ? t : 'overview';
+  tab = ['overview', 'committee', 'bodies', 'decisions', 'grants', 'consent', 'audit', 'people', 'export', 'sheets', 'briefs'].includes(t) ? t : 'overview';
   document.querySelectorAll('.wb-tabs button').forEach(b => b.toggleAttribute('aria-current', b.dataset.tab === tab));
   $('#wb-current').textContent = document.querySelector(`.wb-tabs [data-tab="${tab}"]`)?.firstChild.textContent.trim();
   if (matchMedia('(max-width: 760px)').matches) $('#wb-menu').open = false;
@@ -95,7 +95,7 @@ function render(arg) {
   say(can.edit() ? 'Connected to the 7 Mile workbench records. Proposals are not legal decisions.' : 'View only: observers read everything and change nothing.');
   startCard();
   document.body.classList.toggle('desk-focus', tab === 'committee' && !!arg);
-  const out = ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => grants(arg), sheets: () => sheets(arg), consent, audit, people, export: exporter })[tab](arg);
+  const out = ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => grants(arg), sheets: () => sheets(arg), briefs: () => briefs(arg), consent, audit, people, export: exporter })[tab](arg);
   Promise.resolve(out).then(() => {
     if (view.querySelector('.view-title, .desk-head')) return;
     view.insertAdjacentHTML('afterbegin', `<h2 class="view-title">${esc($('#wb-current').textContent)}</h2>`);
@@ -203,6 +203,49 @@ async function alertsPanel() {
     $('#alerts-out').innerHTML = `<p><strong>${d.count}</strong> item${d.count === 1 ? '' : 's'} this week · <strong>${p.recipients}</strong> ${p.recipients === 1 ? 'person has' : 'people have'} it switched on${p.lastSent ? ` · last sent ${esc(niceDay(p.lastSent))}` : ''}${p.ready ? '' : ' · email sending is not connected'}.</p>
       ${d.count ? `<ul class="plain">${[...d.opening, ...d.closing, ...d.tracked].map(line).join('')}</ul>` : '<p>Nothing to report, so no email would go out this week.</p>'}`; };
   $('#alerts-test').onclick = async () => { const r = await save(() => api('/api/alerts/test', 'POST'), 'Test email sent to your address.'); if (r) $('#alerts-out').textContent = `Test sent with ${r.items} item${r.items === 1 ? '' : 's'}. Check spam if it doesn't arrive.`; };
+}
+
+// ---------- Document briefs ----------
+let briefStage = 'all';
+function docStage(d) {
+  const st = M.tasks.filter(t => t.document === d.id).map(t => t.stage);
+  return st.length ? Math.min(...st) : 0;
+}
+async function briefs(arg) {
+  const d = M.docs.find(x => x.id === arg);
+  if (d) return brief(d);
+  const list = M.docs.filter(x => briefStage === 'all' || String(docStage(x)) === briefStage);
+  view.innerHTML = `<h2 class="view-title">Document briefs</h2>
+  <p class="lead">One brief for each document the two bodies will need: what it is for, what goes in it, the checks before anyone signs, and a drafting aid. Each brief links to the tasks that use it.</p>
+  <div class="chip-row" role="group" aria-label="Show briefs for stage"><button type="button" class="chip" data-bstage="all" aria-pressed="${briefStage === 'all'}">All stages</button>${M.stages.map(s => `<button type="button" class="chip" data-bstage="${s.n}" aria-pressed="${briefStage === String(s.n)}">Stage ${s.n} · ${esc(s.title)}</button>`).join('')}</div>
+  ${M.stages.map(s => { const ds = list.filter(x => docStage(x) === s.n); return ds.length ? `<h3 class="section-title">Stage ${s.n} · ${esc(s.title)} <span class="count">${ds.length}</span></h3>
+    <div class="cards">${ds.map(x => `<a class="card link-card" href="#briefs/${x.id}"><div class="card-head">${pill(x.id)}${pill(x.group)}</div><h3>${esc(x.title)}</h3><p>${esc(x.purpose)}</p><p class="meta">${esc(x.owner || '')}</p></a>`).join('')}</div>` : ''; }).join('')}
+  ${list.some(x => !docStage(x)) ? `<h3 class="section-title">Supporting briefs</h3><div class="cards">${list.filter(x => !docStage(x)).map(x => `<a class="card link-card" href="#briefs/${x.id}"><div class="card-head">${pill(x.id)}${pill(x.group)}</div><h3>${esc(x.title)}</h3><p>${esc(x.purpose)}</p></a>`).join('')}</div>` : ''}`;
+  view.querySelectorAll('[data-bstage]').forEach(b => b.onclick = () => { briefStage = b.dataset.bstage; briefs(); });
+}
+function brief(d) {
+  const ts = M.tasks.filter(t => t.document === d.id), src = (d.sources || []).map(id => M.refs.find(r => r.id === id)).filter(Boolean);
+  const deps = (d.depends || []).map(id => M.docs.find(x => x.id === id)).filter(Boolean);
+  const ul = a => (a || []).filter(Boolean).length ? `<ul class="plain">${a.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="small">None listed.</p>';
+  view.innerHTML = `<div class="desk-nav"><a href="#briefs">← All document briefs</a>
+    <label>Switch brief <select id="brief-switch">${M.docs.map(x => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${x.id} · ${esc(x.title)}</option>`).join('')}</select></label></div>
+  <header class="desk-head"><div><p class="eyebrow">${esc(d.id)} · ${esc(d.group.toUpperCase())}${docStage(d) ? ` · STAGE ${docStage(d)}` : ''}</p><h2>${esc(d.title)}</h2><p>${esc(d.purpose)}</p><p class="meta">Prepared by: ${esc(d.owner || 'Founding group')}</p></div>
+    <div class="wb-panel"><h3>Tasks that use it</h3>${ts.length ? `<ul class="plain">${ts.map(t => `<li><a href="#committee/${t.desk}:${t.id}">${t.id} · ${esc(t.title)}</a> ${pill(taskState(t.id).status, taskState(t.id).status === 'Done' ? 'good' : '')}</li>`).join('')}</ul>` : '<p class="small">No task links to this brief.</p>'}
+      ${deps.length ? `<h3>Read first</h3><ul class="plain">${deps.map(x => `<li><a href="#briefs/${x.id}">${x.id} · ${esc(x.title)}</a></li>`).join('')}</ul>` : ''}</div></header>
+  <div class="wb-grid"><div class="wb-panel"><h3>What goes in</h3>${ul(d.inputs)}</div><div class="wb-panel"><h3>Sections</h3>${ul(d.sections)}</div></div>
+  <div class="wb-grid"><div class="wb-panel accent-panel"><h3>Checks before anyone signs</h3>${ul(d.checks)}</div>
+    <div class="wb-panel"><h3>Sources</h3>${src.length ? `<ul class="plain">${src.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a></li>`).join('')}</ul>` : '<p class="small">None listed.</p>'}</div></div>
+  <details class="wb-panel prompt-panel" id="prompt-panel"><summary><strong>Drafting aid</strong> <span class="small">A prompt to paste into an AI assistant for a first draft. A person checks every line.</span></summary>
+    <div id="prompt-body" class="small">Open to load.</div></details>`;
+  $('#brief-switch').onchange = e => go('briefs', '/' + e.target.value);
+  $('#prompt-panel').addEventListener('toggle', async ev => {
+    if (!ev.target.open || ev.target.dataset.loaded) return;
+    const r = await api('/api/briefs/' + d.id).catch(e => (say(e.message, true), null)); if (!r) return;
+    ev.target.dataset.loaded = '1';
+    $('#prompt-body').innerHTML = `<div class="link-row"><button type="button" class="secondary" id="copy-prompt">Copy prompt</button></div><pre class="prompt-text"></pre>`;
+    $('.prompt-text').textContent = r.prompt;
+    $('#copy-prompt').onclick = () => navigator.clipboard?.writeText(r.prompt).then(() => say('Prompt copied.'), () => say('Copy did not work here; select the text instead.', true));
+  });
 }
 
 // ---------- Cheat sheets ----------
@@ -328,7 +371,7 @@ function taskForm(t) {
     <h3>${esc(t.title)}</h3>
     <p class="small"><strong>Done when:</strong> ${esc(t.acceptance || '—')}</p>
     ${t.depends.length ? `<p class="small"><strong>Waits on:</strong> ${t.depends.map(id => { const x = M.tasks.find(y => y.id === id); return `<a href="#committee/${x.desk}:${id}">${id}</a> ${pill(taskState(id).status)}`; }).join(' ')}</p>` : ''}
-    ${docs.map(d => `<p class="small"><strong>Brief:</strong> <a href="https://auraofintelligence.github.io/7-mile-admin-prep/document-${d.id}.html" target="_blank" rel="noopener noreferrer">${d.id} · ${esc(d.title)} ↗</a></p>`).join('')}
+    ${docs.map(d => `<p class="small"><strong>Brief:</strong> <a href="#briefs/${d.id}">${d.id} · ${esc(d.title)}</a></p>`).join('')}
     <label>Status<select name="status" ${can.edit() ? '' : 'disabled'}>${opts(M.taskStatus, s.status)}</select></label>
     <label>Owner<input name="owner" value="${esc(s.owner)}" maxlength="120" ${can.edit() ? '' : 'disabled'}></label>
     <label>Notes and evidence<textarea name="note" rows="5" ${can.edit() ? '' : 'disabled'}>${esc(s.note)}</textarea></label>

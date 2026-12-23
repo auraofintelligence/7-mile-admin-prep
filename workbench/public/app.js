@@ -92,8 +92,14 @@ function route() {
   render(arg);
 }
 function render(arg) {
-  say(can.edit() ? 'Ready.' : 'View only: observers read everything and change nothing.');
-  ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => records(['grant'], arg), consent, audit, people, export: exporter })[tab](arg);
+  say(can.edit() ? 'Connected to the 7 Mile workbench records. Proposals are not legal decisions.' : 'View only: observers read everything and change nothing.');
+  startCard();
+  document.body.classList.toggle('desk-focus', tab === 'committee' && !!arg);
+  const out = ({ overview, committee, bodies, decisions: () => records(['decision', 'meeting'], arg), grants: () => records(['grant'], arg), consent, audit, people, export: exporter })[tab](arg);
+  Promise.resolve(out).then(() => {
+    if (view.querySelector('.view-title, .desk-head')) return;
+    view.insertAdjacentHTML('afterbegin', `<h2 class="view-title">${esc($('#wb-current').textContent)}</h2>`);
+  }).catch(() => {});
 }
 
 // ---------- Overview ----------
@@ -101,23 +107,44 @@ function nextTask(n) {
   const open = M.tasks.filter(t => t.stage === n && taskState(t.id).status !== 'Done');
   return open.find(t => t.depends.every(d => taskState(d).status === 'Done')) || open[0];
 }
+function ready(t) { const s = taskState(t.id).status; return s !== 'Done' && t.depends.every(d => taskState(d).status === 'Done'); }
+function startCard() {
+  const el = $('#start-card'), nt = M.stages.map(st => nextTask(st.n)).find(Boolean);
+  if (!nt) { el.hidden = true; return; }
+  const st = M.stages.find(x => x.n === nt.stage);
+  el.innerHTML = `<div><strong>Start here</strong><p>Next task: ${nt.id} · ${esc(nt.title)}. Stage ${st.n}, ${esc(st.title.toLowerCase())}.</p></div>
+    <div class="link-row"><a class="button pill-btn ochre" href="#committee/${nt.desk}:${nt.id}">Open next task</a><a class="button pill-btn outline" href="#committee">Committee room</a><a class="button pill-btn outline" href="#consent">Cultural consent</a></div>`;
+  el.hidden = false;
+}
 function overview() {
   const desksHeld = M.desks.filter(d => deskState(d.key).status === 'Committee holding').length;
+  const done = M.tasks.filter(t => taskState(t.id).status === 'Done').length;
   view.innerHTML = `
-  <section class="wb-grid">
-    <div class="wb-panel"><p class="eyebrow">THE OBJECTIVE</p><h2>A place to live, grow, gather and make.</h2>
-      <p>Permanent homes, residencies and short stays alongside ceremony, gardens, making and learning, led by the Noonuccal people of 7 Mile. This workbench holds the work to get there, at the group's own pace.</p></div>
-    <div class="wb-panel dark"><p class="eyebrow">WHERE THINGS STAND</p>
-      <p><strong>${desksHeld} of ${M.desks.length}</strong> desks held by the committee. The rest are held by the Webmaster.</p>
-      <p><strong>${S.pendingConsents}</strong> sharing request${S.pendingConsents === 1 ? '' : 's'} waiting for the cultural authority.</p>
-      <p>Island sharing is <strong>${S.settings.island_sharing === 'on' ? 'on' : 'off'}</strong>.</p></div>
-  </section>
-  <h2 class="section-title">Five stages, in order</h2>
+  <h2 class="view-title">Workbench overview</h2><p class="lead">Everything here is saved to the 7 Mile workbench records, with who changed what and when.</p>
+  <div class="summary">
+    <div><strong>${done} / ${M.tasks.length}</strong><span>Founding tasks done</span></div>
+    <div><strong>${desksHeld} / ${M.desks.length}</strong><span>Desks held by the committee</span></div>
+    <div><strong>${S.pendingConsents}</strong><span>Sharing requests for the cultural authority</span></div>
+    <div><strong>Not formed</strong><span>Community body and company</span></div>
+  </div>
+  <nav class="quick-desks" aria-label="Committee desks">
+    <h3>Your committee workbench</h3><p>Numbers show tasks ready to start on each desk.</p>
+    <div class="quick-grid">${M.desks.map(d => { const n = M.tasks.filter(t => t.desk === d.key && ready(t)).length;
+      return `<a href="#committee/${d.key}" class="${d.key === 'culture' ? 'culture' : ''}"><span>${esc(d.title)}</span>${n ? `<span class="count">${n}</span>` : ''}</a>`; }).join('')}
+      <a href="#decisions"><span>Decision and meeting records</span></a>${can.wm() ? '<a href="#people"><span>People and invitations</span></a>' : ''}</div>
+  </nav>
+  <h3 class="section-title">Five stages, in order</h3>
   <div class="cards">${M.stages.map(st => {
-    const ts = M.tasks.filter(t => t.stage === st.n), done = ts.filter(t => taskState(t.id).status === 'Done').length, nt = nextTask(st.n);
-    return `<article class="card"><div class="card-head">${pill('Stage ' + st.n)}${pill(done + ' / ' + ts.length + ' done', done === ts.length ? 'good' : '')}</div>
+    const ts = M.tasks.filter(t => t.stage === st.n), d = ts.filter(t => taskState(t.id).status === 'Done').length, nt = nextTask(st.n);
+    return `<article class="card"><div class="card-head">${pill('Stage ' + st.n)}${pill(d + ' / ' + ts.length + ' done', d === ts.length ? 'good' : '')}</div>
       <h3>${esc(st.title)}</h3>${nt ? `<p class="small">Next: <a href="#committee/${nt.desk}:${nt.id}">${nt.id} · ${esc(nt.title)}</a></p>` : '<p class="small">All done.</p>'}</article>`;
-  }).join('')}</div>`;
+  }).join('')}</div>
+  <div class="pair">
+    <div class="wb-panel"><h3>Webmaster / committee</h3><p>Reserve an account for each person the 7 Mile group names, then give them their one-time invitation. The Webmaster holds each desk until the group hands it to someone.</p>
+      <p><a href="#committee">Committee room</a> · ${can.wm() ? '<a href="#people">People and invitations</a> · ' : ''}<a href="#audit">Audit history</a></p></div>
+    <div class="wb-panel accent-panel"><h3>Cultural authority</h3><p>The claim holder, one of the main directors, decides what leaves the committee. Island sharing is <strong>${S.settings.island_sharing === 'on' ? 'on' : 'off'}</strong>, and ${S.pendingConsents} request${S.pendingConsents === 1 ? ' is' : 's are'} waiting.</p>
+      <p><a href="#consent">Cultural consent</a> · <a href="#bodies">Two bodies</a></p></div>
+  </div>`;
 }
 
 // ---------- Committee room ----------

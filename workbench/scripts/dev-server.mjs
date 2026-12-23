@@ -1,7 +1,7 @@
 // Local preview: the real Worker, the real migration, SQLite on disk. Not for production.
 // Usage: AUTH_PEPPER=... BOOTSTRAP_KEY=... node scripts/dev-server.mjs [port]
 import { createServer } from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createSqliteD1 } from '../tests/helpers/sqlite-d1.mjs';
@@ -11,7 +11,7 @@ const root = new URL('..', import.meta.url).pathname;
 const file = process.env.DB_FILE || join(root, '.dev.sqlite');
 const fresh = !existsSync(file);
 const raw = new DatabaseSync(file);
-if (fresh) raw.exec(readFileSync(join(root, 'migrations/0001_workbench.sql'), 'utf8'));
+if (fresh) for (const f of readdirSync(join(root, 'migrations')).filter(f => f.endsWith('.sql')).sort()) raw.exec(readFileSync(join(root, 'migrations', f), 'utf8'));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 const ASSETS = { fetch(req) {
   const p = normalize(decodeURIComponent(new URL(req.url).pathname)).replace(/^\/+/, '') || 'index.html';

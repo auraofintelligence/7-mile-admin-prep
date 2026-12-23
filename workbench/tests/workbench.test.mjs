@@ -191,6 +191,10 @@ test('grant pathways come with the model', async () => {
   assert.ok(m.body.grantPaths.length >= 10);
   assert.ok(m.body.grantPaths.every(p => p.url.startsWith('https://') && /^\d{4}-\d{2}-\d{2}$/.test(p.checked)));
   assert.ok(m.body.grantPaths.every(p => m.body.cofund[p.cofund] && p.cofundNote));
+  assert.equal(m.body.docs.length, 43); assert.ok(m.body.docs[0].sections.length && m.body.refs.length);
+  const b = await wm.call('GET', '/api/briefs/D01');
+  assert.equal(b.status, 200); assert.match(b.body.prompt, /7 Mile/);
+  assert.equal((await wm.call('GET', '/api/briefs/D99')).status, 404);
 });
 
 test('weekly grants watch: opt in, preview, test, cron and unsubscribe', async () => {

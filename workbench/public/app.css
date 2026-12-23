@@ -172,6 +172,11 @@ body.desk-focus .island-links,body.desk-focus .start-card,body.desk-focus .wb-in
 label.check{display:flex;align-items:center;gap:.55rem;font-weight:600}label.check input{width:20px;height:20px;accent-color:var(--teal)}
 #alerts-out:not(:empty){margin-top:.8rem;padding-top:.6rem;border-top:1px dashed #ddc48d}
 
+/* Document briefs */
+.prompt-panel{margin-top:1rem}.prompt-panel summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline}
+.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:1rem;font-size:.82rem;line-height:1.6}
+.wb-panel h3+ul.plain{margin-top:.2rem}
+
 /* Cheat sheets */
 .sheet{margin-top:.6rem}
 .sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}

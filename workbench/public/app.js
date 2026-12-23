@@ -480,3 +480,13 @@ function exporter() {
 }
 
 boot();
+
+// ---------- Back to top ----------
+{
+  const btn = $('#to-top');
+  if (btn) {
+    const show = () => { btn.hidden = window.scrollY < 600; };
+    window.addEventListener('scroll', show, { passive: true }); show();
+    btn.onclick = () => { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#main')?.focus({ preventScroll: true }); };
+  }
+}

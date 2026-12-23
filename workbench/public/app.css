@@ -187,6 +187,14 @@ label.check{display:flex;align-items:center;gap:.55rem;font-weight:600}label.che
 @media print{.proposal-strip,.site-header,.crumbs,.wb-heading,.wb-status,.wb-menu,.island-links,.site-footer,.chip-row,#print-sheet,.view-title{display:none!important}
  body{background:#fff}.wb-app{padding:0}.wb-section{border:0;padding:0}.sheet-cards a{break-inside:avoid}}
 
+main:focus{outline:none}
+/* Back to top, like the Sandy clubhouse */
+.to-top{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:20;flex-direction:column;gap:0;width:58px;height:58px;min-height:0;padding:0;border:2px solid #fff;border-radius:50%;background:var(--amber);color:var(--deep);font-size:.72rem;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(15,44,36,.28)}
+.to-top span{font-size:1.3rem;line-height:1}
+.to-top:hover{background:#efc77d;border-color:#fff;color:var(--deep);transform:translateY(-2px)}
+@media(max-width:700px){.to-top{width:50px;height:50px}}
+@media print{.to-top{display:none!important}}
+
 /* Footer */
 .site-footer{margin-top:2rem;padding:2.4rem max(1.2rem,calc((100vw - 1360px)/2)) 3rem;background:var(--green);color:#dde6da;font-size:.88rem}
 .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem}

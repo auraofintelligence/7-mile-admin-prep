@@ -392,7 +392,8 @@ function recordForm(x, statuses) {
     <label>Desk<select name="desk" ${ro}>${M.desks.map(d => `<option value="${d.key}" ${d.key === (x.desk || (x.kind === 'grant' ? 'grants' : 'meetings')) ? 'selected' : ''}>${esc(d.title)}</option>`).join('')}</select></label>
     <label>Status<select name="status" ${ro}>${opts(statuses[x.kind], x.status)}</select></label></div>
     ${FIELDS[x.kind].map(input).join('')}
-    ${can.edit() ? `<button>${x.new ? 'Create' : 'Save'}</button>` : ''}
+    ${can.edit() ? `<div class="link-row"><button>${x.new ? 'Create' : 'Save'}</button>${x.new ? '<button type="button" class="secondary" id="rec-clear">Clear</button>' : ''}</div>` : ''}
+    ${x.new ? '<p class="small">Nothing is saved until you press Create. Clear throws this draft away.</p>' : ''}
     ${!x.new && x.share_scope !== 'committee' ? '<p class="small">Saving a change takes this back to the committee only; it needs approving again to be shared.</p>' : ''}</form>
   ${!x.new && can.edit() ? `<form id="share-form" class="share"><h3>Share beyond the committee</h3>
     <p class="small">Goes to the cultural authority. Nothing is shared until he approves.</p>
@@ -402,6 +403,8 @@ function recordForm(x, statuses) {
 }
 function bindRecordForm(x, base) {
   const f = $('#rec-form'); if (!f) return;
+  const clr = $('#rec-clear');
+  if (clr) clr.onclick = () => { location.hash = base; setTimeout(() => say('Draft cleared. Nothing was saved.'), 300); if (base === 'grants') view.scrollIntoView({ block: 'start' }); };
   f.onsubmit = async ev => { ev.preventDefault(); const fd = new FormData(f), body = {}, top = {};
     for (const [k, v] of fd) k.startsWith('b.') ? body[k.slice(2)] = v : top[k] = v;
     const r = x.new ? await save(() => api('/api/records', 'POST', { ...top, kind: x.kind, body }), 'Created.')
